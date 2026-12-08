@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BackgroundEngine } from './components/BackgroundEngine';
-import { MagneticCursor } from './components/MagneticCursor';
+import { AuroraWebGL } from './components/ui/AuroraWebGL';
+import { ClickSpark } from './components/ui/ClickSpark';
+import { FloatingDock } from './components/ui/FloatingDock';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -30,7 +31,6 @@ export function App() {
   const [activeSection, setActiveSection] = useState('hero');
 
   const lenisRef = useRef<Lenis | null>(null);
-  const scrollVelocityRef = useRef<number>(0);
   const scrollProgressRef = useRef<number>(0);
 
   // Sync Lenis smooth inertia scroll with GSAP ScrollTrigger
@@ -47,7 +47,7 @@ export function App() {
     }
 
     const lenis = new Lenis({
-      duration: 1.18,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -55,7 +55,6 @@ export function App() {
 
     lenis.on('scroll', (e) => {
       ScrollTrigger.update();
-      scrollVelocityRef.current = e.velocity;
       scrollProgressRef.current = e.progress || 0;
       setScrollPercent(Math.round((e.progress || 0) * 100));
     });
@@ -132,66 +131,63 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#060608] text-[#F4F1EA]">
-      {!bootReady && (
-        <Preloader onComplete={handleBootComplete} reducedMotion={reducedMotion} />
-      )}
+    <ClickSpark reducedMotion={reducedMotion}>
+      <div className="relative min-h-screen bg-[#070709] text-[#F5F2EB] selection:bg-[#E5C07B] selection:text-[#070709]">
+        {!bootReady && (
+          <Preloader onComplete={handleBootComplete} reducedMotion={reducedMotion} />
+        )}
 
-      {/* Interactive Vector/Contour Canvas Background */}
-      <BackgroundEngine
-        scrollVelocityRef={scrollVelocityRef}
-        scrollProgressRef={scrollProgressRef}
-        reducedMotion={reducedMotion}
-      />
+        {/* OGL GLSL Simplex Aurora + Masked Dot Matrix */}
+        <AuroraWebGL reducedMotion={reducedMotion} scrollProgressRef={scrollProgressRef} />
 
-      {/* Film Grain Texture */}
-      <div className="film-grain" aria-hidden="true" />
+        {/* Subtle Film Grain */}
+        <div className="film-grain" aria-hidden="true" />
 
-      {/* Custom Magnetic Reticle Cursor */}
-      <MagneticCursor reducedMotion={reducedMotion} />
-
-      {/* Floating Header & Progress Telemetry */}
-      <Navbar
-        scrollPercent={scrollPercent}
-        activeSection={activeSection}
-        reducedMotion={reducedMotion}
-        onToggleMotion={() => setReducedMotion((m) => !m)}
-        onOpenPalette={() => setPaletteOpen(true)}
-        onNavigate={scrollToSection}
-      />
-
-      {/* Main Content */}
-      <main className="relative z-10">
-        <Hero
-          ready={bootReady}
+        {/* Minimalist Top Bar */}
+        <Navbar
+          scrollPercent={scrollPercent}
+          activeSection={activeSection}
           reducedMotion={reducedMotion}
-          scrollVelocityRef={scrollVelocityRef}
+          onToggleMotion={() => setReducedMotion((m) => !m)}
+          onOpenPalette={() => setPaletteOpen(true)}
           onNavigate={scrollToSection}
-          onOpenTerminal={() => scrollToSection('interactive-shell')}
         />
 
-        <PinnedSystems reducedMotion={reducedMotion} />
+        {/* Main Content */}
+        <main className="relative z-10">
+          <Hero
+            ready={bootReady}
+            reducedMotion={reducedMotion}
+            onNavigate={scrollToSection}
+            onOpenTerminal={() => scrollToSection('interactive-shell')}
+          />
 
-        <CapabilitiesMatrix reducedMotion={reducedMotion} />
+          <PinnedSystems reducedMotion={reducedMotion} />
 
-        <ArchiveSection reducedMotion={reducedMotion} />
+          <CapabilitiesMatrix reducedMotion={reducedMotion} />
 
-        <MilestonesSection reducedMotion={reducedMotion} />
-      </main>
+          <ArchiveSection reducedMotion={reducedMotion} />
 
-      <div className="relative z-10">
-        <ContactFooter reducedMotion={reducedMotion} onScrollTop={scrollToTop} />
+          <MilestonesSection reducedMotion={reducedMotion} />
+        </main>
+
+        <div className="relative z-10">
+          <ContactFooter reducedMotion={reducedMotion} onScrollTop={scrollToTop} />
+        </div>
+
+        {/* macOS-style Magnification Floating Dock */}
+        <FloatingDock activeSection={activeSection} onNavigate={scrollToSection} />
+
+        {/* Command Palette */}
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          onNavigate={scrollToSection}
+          onToggleMotion={() => setReducedMotion((m) => !m)}
+          reducedMotion={reducedMotion}
+        />
       </div>
-
-      {/* Command Palette */}
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onNavigate={scrollToSection}
-        onToggleMotion={() => setReducedMotion((m) => !m)}
-        reducedMotion={reducedMotion}
-      />
-    </div>
+    </ClickSpark>
   );
 }
 

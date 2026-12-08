@@ -1,10 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { ARCHIVE_BUILDS, ArchiveBuild } from '../data/portfolio';
-
-gsap.registerPlugin(ScrollTrigger);
+import { SpotlightCard } from './ui/SpotlightCard';
 
 interface ArchiveSectionProps {
   reducedMotion: boolean;
@@ -19,7 +17,6 @@ const CATEGORIES: Array<'All' | ArchiveBuild['category']> = [
 ];
 
 export const ArchiveSection: React.FC<ArchiveSectionProps> = ({ reducedMotion }) => {
-  const sectionRef = useRef<HTMLElement | null>(null);
   const [filter, setFilter] = useState<'All' | ArchiveBuild['category']>('All');
 
   const visibleBuilds =
@@ -27,56 +24,28 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({ reducedMotion })
       ? ARCHIVE_BUILDS
       : ARCHIVE_BUILDS.filter((b) => b.category === filter);
 
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from('.archive-card', {
-        y: 30,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.06,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    const target = e.currentTarget;
-    const rect = target.getBoundingClientRect();
-    target.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    target.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
   return (
     <section
       id="archive"
-      ref={sectionRef}
-      className="relative border-t border-[#1F222C] py-24 md:py-32"
+      className="relative border-t border-white/[0.06] py-24 md:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <div className="mb-3 flex items-center gap-3 font-mono-tech text-xs uppercase tracking-[0.22em] text-[#FF4D00]">
-              <span>03 // Extended Archive</span>
-              <span className="h-px w-10 bg-[#FF4D00]/50" />
-              <span className="text-[#8E92A0]">32+ Public Repositories</span>
+            <div className="mb-3 flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#E5C07B]">
+              <span>03</span>
+              <span className="h-px w-8 bg-[#E5C07B]/40" />
+              <span className="text-[#A1A1AA]">32+ Public Repositories</span>
             </div>
-            <h2 className="font-display text-4xl font-extrabold tracking-tight text-[#F4F1EA] sm:text-5xl">
-              More shipped{' '}
-              <span className="font-serif-editorial font-normal italic text-[#FF4D00]">
-                artifacts
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-5xl">
+              Extended{' '}
+              <span className="font-serif-editorial font-normal italic text-[#E5C07B]">
+                archive
               </span>
               .
             </h2>
           </div>
 
-          {/* Filter Pills */}
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => {
               const active = filter === cat;
@@ -84,10 +53,10 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({ reducedMotion })
                 <button
                   key={cat}
                   onClick={() => setFilter(cat)}
-                  className={`rounded-full border px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] transition-all ${
+                  className={`rounded-full border px-4 py-2 text-xs font-medium transition-all ${
                     active
-                      ? 'border-[#FF4D00] bg-[#FF4D00] font-bold text-[#060608]'
-                      : 'border-[#1F222C] bg-[#0D0E12]/80 text-[#8E92A0] hover:border-[#F4F1EA]/40 hover:text-[#F4F1EA]'
+                      ? 'border-[#E5C07B] bg-[#E5C07B] text-[#070709]'
+                      : 'border-white/[0.08] bg-[#0D0E12]/70 text-[#A1A1AA] hover:border-white/20 hover:text-[#F5F2EB]'
                   }`}
                 >
                   {cat}
@@ -97,69 +66,72 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({ reducedMotion })
           </div>
         </div>
 
-        {/* Spotlight Grid */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {visibleBuilds.map((item) => (
-            <article
-              key={item.name}
-              onPointerMove={handlePointerMove}
-              data-cursor="OPEN"
-              className="archive-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#1F222C] bg-[#0D0E12]/90 p-6 transition-colors duration-300 hover:border-[#FF4D00]/60"
-              style={{
-                backgroundImage:
-                  'radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 77, 0, 0.08), transparent 65%)',
-              }}
-            >
-              <div>
-                <div className="mb-4 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.16em]">
-                  <span className="text-[#FF4D00]">{item.category}</span>
-                  <span className="text-[#8E92A0]">{item.language}</span>
-                </div>
+        <motion.div layout className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {visibleBuilds.map((item) => (
+              <motion.div
+                key={item.name}
+                layout={!reducedMotion}
+                initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reducedMotion ? undefined : { opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.25 }}
+              >
+                <SpotlightCard className="h-full p-6">
+                  <div className="flex h-full flex-col justify-between">
+                    <div>
+                      <div className="mb-4 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.14em]">
+                        <span className="text-[#E5C07B]">{item.category}</span>
+                        <span className="text-[#6B6B76]">{item.language}</span>
+                      </div>
 
-                <h3 className="font-display text-2xl font-bold text-[#F4F1EA] transition-colors group-hover:text-[#FF4D00]">
-                  {item.name}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#8E92A0]">{item.summary}</p>
-              </div>
+                      <h3 className="font-display text-xl font-bold text-[#F5F2EB] transition-colors group-hover:text-[#E5C07B]">
+                        {item.name}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">{item.summary}</p>
+                    </div>
 
-              <div className="mt-6 border-t border-[#1F222C] pt-4">
-                <div className="mb-4 flex flex-wrap gap-1.5">
-                  {item.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="rounded border border-[#1F222C] bg-[#060608] px-2 py-0.5 font-mono-tech text-[10px] text-[#8E92A0]"
-                    >
-                      {h}
-                    </span>
-                  ))}
-                </div>
+                    <div className="mt-6 border-t border-white/[0.07] pt-4">
+                      <div className="mb-4 flex flex-wrap gap-1.5">
+                        {item.highlights.map((h) => (
+                          <span
+                            key={h}
+                            className="rounded border border-white/[0.07] bg-white/[0.02] px-2 py-0.5 font-mono-tech text-[10px] text-[#A1A1AA]"
+                          >
+                            {h}
+                          </span>
+                        ))}
+                      </div>
 
-                <div className="flex items-center justify-between">
-                  <a
-                    href={item.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#F4F1EA] transition-colors hover:text-[#FF4D00]"
-                  >
-                    <span>Repository</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                  {item.liveUrl && (
-                    <a
-                      href={item.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#00E5A3] hover:underline"
-                    >
-                      <span>Live</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+                      <div className="flex items-center justify-between">
+                        <a
+                          href={item.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F5F2EB] transition-colors hover:text-[#E5C07B]"
+                        >
+                          <span>Repository</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                        {item.liveUrl && (
+                          <a
+                            href={item.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#7DD3FC] hover:underline"
+                          >
+                            <span>Live</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

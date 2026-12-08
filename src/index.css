@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Syne", sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Instrument Serif", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -11,27 +11,18 @@
 
 @layer base {
   html {
-    background-color: #060608;
-    color: #f4f1ea;
+    background-color: #070709;
+    color: #f5f2eb;
     font-family: var(--font-sans);
     scroll-behavior: auto;
     overflow-x: hidden;
   }
 
   body {
-    background-color: #060608;
-    color: #f4f1ea;
+    background-color: #070709;
+    color: #f5f2eb;
     overflow-x: hidden;
     position: relative;
-  }
-
-  @media (pointer: fine) {
-    body.custom-cursor-active,
-    body.custom-cursor-active a,
-    body.custom-cursor-active button,
-    body.custom-cursor-active [data-cursor] {
-      cursor: none !important;
-    }
   }
 }
 
@@ -40,14 +31,22 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #060608;
+  background: #070709;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232733;
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff4d00;
+  background: #e5c07b;
+}
+
+/* Subtle Architectural Dot Grid with Radial Vignette */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(245, 242, 235, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
 }
 
 /* Subtle Film Grain */
@@ -57,8 +56,8 @@
   width: 200%;
   height: 200%;
   pointer-events: none;
-  z-index: 40;
-  opacity: 0.038;
+  z-index: 30;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
@@ -73,49 +72,50 @@
   font-family: var(--font-mono);
 }
 
-/* Hairline Architectural Grid */
-.bg-architectural-grid {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(244, 241, 234, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 241, 234, 0.03) 1px, transparent 1px);
-}
-
-/* Masked Reveal Clip */
-.reveal-mask {
-  overflow: hidden;
-}
-
-/* 3D Card Tilt Glare */
-.tilt-card {
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-/* Marquee Animation Keyframes (augmented by GSAP velocity) */
-@keyframes pulse-signal {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
+/* Shiny Text Sweep (React Bits style) */
+@keyframes shine-sweep {
+  0% {
+    background-position: 200% center;
   }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.85);
+  100% {
+    background-position: -200% center;
   }
 }
 
-.signal-dot {
-  animation: pulse-signal 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Text Stroke Outline for Giant Display */
-.text-stroke-ink {
-  -webkit-text-stroke: 1px rgba(244, 241, 234, 0.25);
+.shiny-text {
+  background: linear-gradient(
+    110deg,
+    rgba(245, 242, 235, 0.55) 35%,
+    rgba(229, 192, 123, 0.98) 50%,
+    rgba(245, 242, 235, 0.55) 65%
+  );
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
   color: transparent;
-  transition: color 0.35s ease, -webkit-text-stroke 0.35s ease;
+  animation: shine-sweep 4.5s linear infinite;
 }
 
-.text-stroke-ink:hover {
-  -webkit-text-stroke: 1px rgba(255, 77, 0, 0.9);
-  color: rgba(255, 77, 0, 0.08);
+/* Border Beam Conic Animation (Magic UI style) */
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.border-beam-ring {
+  animation: border-beam-spin 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text {
+    animation: none;
+    color: #f5f2eb;
+  }
+  .border-beam-ring {
+    animation: none;
+  }
 }

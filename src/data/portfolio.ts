@@ -89,7 +89,7 @@ export const FLAGSHIP_SYSTEMS: ProjectSpec[] = [
     githubUrl: 'https://github.com/Aryanxp1/illuminati',
     liveUrl: 'https://illuminati-u2kk.onrender.com/',
     diagramType: 'illuminati',
-    accent: '#FF4D00',
+    accent: '#E5C07B',
   },
   {
     id: 'vayusutra',
@@ -107,7 +107,7 @@ export const FLAGSHIP_SYSTEMS: ProjectSpec[] = [
     githubUrl: 'https://github.com/Aryanxp1/VayuSutra-APIx',
     liveUrl: 'https://vayusutra-apix.onrender.com/',
     diagramType: 'vayusutra',
-    accent: '#00E5A3',
+    accent: '#7DD3FC',
   },
   {
     id: 'edgemed',
@@ -125,7 +125,7 @@ export const FLAGSHIP_SYSTEMS: ProjectSpec[] = [
     githubUrl: 'https://github.com/Aryanxp1/edgemed',
     liveUrl: 'https://Aryanxp1.github.io/edgemed-synthetic-demo/',
     diagramType: 'edgemed',
-    accent: '#FF4D00',
+    accent: '#E5C07B',
   },
   {
     id: 'impact-trace',
@@ -142,7 +142,7 @@ export const FLAGSHIP_SYSTEMS: ProjectSpec[] = [
     stack: ['C++20', 'CMake', 'CTest', 'AST / Dep Graph', 'GitHub Actions'],
     githubUrl: 'https://github.com/Aryanxp1/impact-trace',
     diagramType: 'impacttrace',
-    accent: '#E2B714',
+    accent: '#E5C07B',
   },
   {
     id: 'lockdown',
@@ -160,7 +160,7 @@ export const FLAGSHIP_SYSTEMS: ProjectSpec[] = [
     githubUrl: 'https://github.com/Aryanxp1/Lockdown',
     liveUrl: 'https://lockdown-1-3tuu.onrender.com/',
     diagramType: 'lockdown',
-    accent: '#00E5A3',
+    accent: '#7DD3FC',
   },
   {
     id: 'forge',
@@ -177,7 +177,7 @@ export const FLAGSHIP_SYSTEMS: ProjectSpec[] = [
     stack: ['Python Stdlib', 'Write-Ahead Log', 'CRC32', 'Inverted Index', 'TF-IDF'],
     githubUrl: 'https://github.com/Aryanxp1/forge',
     diagramType: 'forge',
-    accent: '#FF4D00',
+    accent: '#E5C07B',
   },
 ];
 
