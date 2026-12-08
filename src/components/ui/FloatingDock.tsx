@@ -16,6 +16,8 @@ import {
   Mail,
   Github,
   Linkedin,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 
@@ -25,10 +27,13 @@ interface DockItemSpec {
   icon: React.ReactNode;
   href?: string;
   sectionId?: string;
+  onClick?: () => void;
 }
 
 interface FloatingDockProps {
   activeSection: string;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   onNavigate: (id: string) => void;
 }
 
@@ -54,21 +59,20 @@ const DockButton: React.FC<{
       style={{ width, height: width }}
       className={`relative flex items-center justify-center rounded-xl border transition-colors ${
         active
-          ? 'border-[#E5C07B]/60 bg-[#E5C07B]/15 text-[#E5C07B]'
-          : 'border-white/[0.08] bg-white/[0.04] text-[#A1A1AA] hover:border-white/25 hover:text-[#F5F2EB]'
+          ? 'border-[#33C09E] bg-[var(--accent-wash)] text-[var(--accent-strong)]'
+          : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[#33C09E] hover:text-[var(--text-primary)]'
       }`}
     >
       {item.icon}
       {active && (
-        <span className="absolute -bottom-1.5 h-1 w-1 rounded-full bg-[#E5C07B]" />
+        <span className="absolute -bottom-1.5 h-1 w-1 rounded-full bg-[#33C09E]" />
       )}
     </motion.div>
   );
 
   return (
     <div className="group relative flex flex-col items-center">
-      {/* Tooltip */}
-      <span className="pointer-events-none absolute -top-9 scale-90 whitespace-nowrap rounded-md border border-white/10 bg-[#0D0E12]/95 px-2.5 py-1 font-mono-tech text-[10px] tracking-wide text-[#F5F2EB] opacity-0 shadow-lg transition-all duration-150 group-hover:-top-10 group-hover:scale-100 group-hover:opacity-100">
+      <span className="pointer-events-none absolute -top-9 scale-90 whitespace-nowrap rounded-md border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[var(--text-primary)] opacity-0 shadow-lg transition-all duration-150 group-hover:-top-10 group-hover:scale-100 group-hover:opacity-100">
         {item.label}
       </span>
 
@@ -78,7 +82,7 @@ const DockButton: React.FC<{
         </a>
       ) : (
         <button
-          onClick={() => item.sectionId && onNavigate(item.sectionId)}
+          onClick={() => (item.onClick ? item.onClick() : item.sectionId && onNavigate(item.sectionId))}
           aria-label={item.label}
         >
           {inner}
@@ -88,19 +92,30 @@ const DockButton: React.FC<{
   );
 };
 
-export const FloatingDock: React.FC<FloatingDockProps> = ({ activeSection, onNavigate }) => {
+export const FloatingDock: React.FC<FloatingDockProps> = ({
+  activeSection,
+  theme,
+  onToggleTheme,
+  onNavigate,
+}) => {
   const mouseX = useMotionValue(Infinity);
 
   const items: DockItemSpec[] = [
     { id: 'hero', sectionId: 'hero', label: 'Overview', icon: <Home className="h-4 w-4" /> },
-    { id: 'systems', sectionId: 'systems', label: 'Flagship Systems', icon: <Layers className="h-4 w-4" /> },
-    { id: 'capabilities', sectionId: 'capabilities', label: 'What I Know', icon: <Cpu className="h-4 w-4" /> },
+    { id: 'systems', sectionId: 'systems', label: 'Selected Systems', icon: <Layers className="h-4 w-4" /> },
+    { id: 'capabilities', sectionId: 'capabilities', label: 'Expertise', icon: <Cpu className="h-4 w-4" /> },
     { id: 'shell', sectionId: 'interactive-shell', label: 'Terminal', icon: <Terminal className="h-4 w-4" /> },
     { id: 'archive', sectionId: 'archive', label: 'Archive', icon: <FolderGit2 className="h-4 w-4" /> },
-    { id: 'milestones', sectionId: 'milestones', label: 'Milestones', icon: <Award className="h-4 w-4" /> },
+    { id: 'milestones', sectionId: 'milestones', label: 'Track Record', icon: <Award className="h-4 w-4" /> },
     { id: 'contact', sectionId: 'contact', label: 'Contact', icon: <Mail className="h-4 w-4" /> },
     { id: 'github', href: PROFILE.links.github, label: 'GitHub', icon: <Github className="h-4 w-4" /> },
     { id: 'linkedin', href: PROFILE.links.linkedin, label: 'LinkedIn', icon: <Linkedin className="h-4 w-4" /> },
+    {
+      id: 'theme',
+      onClick: onToggleTheme,
+      label: theme === 'dark' ? 'Light Mode' : 'Dark Mode',
+      icon: theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />,
+    },
   ];
 
   return (
@@ -109,11 +124,11 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({ activeSection, onNav
         aria-label="Floating dock navigation"
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="pointer-events-auto flex h-[58px] items-end gap-2.5 rounded-2xl border border-white/[0.09] bg-[#0D0E12]/80 px-3.5 pb-2.5 shadow-[0_16px_48px_rgba(0,0,0,0.65)] backdrop-blur-2xl"
+        className="pointer-events-auto flex h-[58px] items-end gap-2 rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)]/90 px-3.5 pb-2.5 shadow-[0_14px_40px_rgba(17,24,39,0.12)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
       >
         {items.map((item, idx) => (
           <React.Fragment key={item.id}>
-            {idx === 7 && <div className="mx-0.5 mb-1.5 h-6 w-px bg-white/10" />}
+            {idx === 7 && <div className="mx-0.5 mb-1.5 h-6 w-px bg-[var(--border-line)]" />}
             <DockButton
               item={item}
               mouseX={mouseX}

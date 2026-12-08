@@ -4,23 +4,57 @@
 
 :root {
   --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-  --font-serif: "Space Grotesk", sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+
+  /* Bifrost Light Palette */
+  --bg-canvas: #f9f9f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f4f3;
+  --border-line: #e2e6e5;
+  --border-strong: #cdd5d2;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --accent: #33c09e;
+  --accent-strong: #047857;
+  --accent-soft: #6fc3a8;
+  --accent-wash: #e3f5ee;
+  --btn-bg: #111827;
+  --btn-text: #ffffff;
+}
+
+.dark {
+  /* Bifrost Dark Palette */
+  --bg-canvas: #090b0e;
+  --bg-surface: #111419;
+  --bg-subtle: #171c23;
+  --border-line: #232a34;
+  --border-strong: #323c4a;
+  --text-primary: #f9fafb;
+  --text-secondary: #b4bcc8;
+  --text-muted: #8b95a5;
+  --accent: #33c09e;
+  --accent-strong: #6fc3a8;
+  --accent-soft: #599c86;
+  --accent-wash: rgba(51, 192, 158, 0.14);
+  --btn-bg: #ffffff;
+  --btn-text: #090b0e;
 }
 
 @layer base {
   html {
-    background-color: #070709;
-    color: #f5f2eb;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     scroll-behavior: auto;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body {
-    background-color: #070709;
-    color: #f5f2eb;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     overflow-x: hidden;
     position: relative;
   }
@@ -31,48 +65,33 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #070709;
+  background: var(--bg-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--border-strong);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #e5c07b;
+  background: #33c09e;
 }
 
 /* Subtle Architectural Dot Grid with Radial Vignette */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(245, 242, 235, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
   background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
-}
-
-/* Subtle Film Grain */
-.film-grain {
-  position: fixed;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
-  pointer-events: none;
-  z-index: 30;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
 }
 
 /* Typography Utilities */
 .font-display {
   font-family: var(--font-display);
 }
-.font-serif-editorial {
-  font-family: var(--font-serif);
-}
 .font-mono-tech {
   font-family: var(--font-mono);
 }
 
-/* Shiny Text Sweep (React Bits style) */
+/* Shiny Text Sweep */
 @keyframes shine-sweep {
   0% {
     background-position: 200% center;
@@ -85,9 +104,9 @@
 .shiny-text {
   background: linear-gradient(
     110deg,
-    rgba(245, 242, 235, 0.55) 35%,
-    rgba(229, 192, 123, 0.98) 50%,
-    rgba(245, 242, 235, 0.55) 65%
+    var(--text-secondary) 35%,
+    var(--accent-strong) 50%,
+    var(--text-secondary) 65%
   );
   background-size: 220% auto;
   background-clip: text;
@@ -96,7 +115,7 @@
   animation: shine-sweep 4.5s linear infinite;
 }
 
-/* Border Beam Conic Animation (Magic UI style) */
+/* Border Beam Conic Animation */
 @keyframes border-beam-spin {
   from {
     transform: rotate(0deg);
@@ -113,7 +132,7 @@
 @media (prefers-reduced-motion: reduce) {
   .shiny-text {
     animation: none;
-    color: #f5f2eb;
+    color: var(--accent-strong);
   }
   .border-beam-ring {
     animation: none;

@@ -55,8 +55,8 @@ export const ClickSpark: React.FC<ClickSparkProps> = ({ children, reducedMotion 
         const x2 = spark.x + (dist + len) * Math.cos(spark.angle);
         const y2 = spark.y + (dist + len) * Math.sin(spark.angle);
 
-        ctx.strokeStyle = `rgba(229, 192, 123, ${1 - eased})`;
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = `rgba(51, 192, 158, ${1 - eased})`;
+        ctx.lineWidth = 1.8;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(x1, y1);

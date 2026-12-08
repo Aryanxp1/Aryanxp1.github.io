@@ -13,7 +13,7 @@ interface SpotlightCardProps {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
-  spotlightColor = 'rgba(229, 192, 123, 0.12)',
+  spotlightColor = 'rgba(51, 192, 158, 0.12)',
   withBorderBeam = false,
   tiltEnabled = false,
   onClick,
@@ -35,8 +35,8 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
     setPos({ x: px, y: py, active: true });
 
     if (tiltEnabled) {
-      rxRaw.set(((0.5 - py / 100) * 10));
-      ryRaw.set(((px / 100 - 0.5) * 12));
+      rxRaw.set((0.5 - py / 100) * 8);
+      ryRaw.set((px / 100 - 0.5) * 10);
     }
   };
 
@@ -61,15 +61,15 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
             }
           : undefined
       }
-      className={`group relative overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0D0F14]/95 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-[#E5C07B]/55 ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-[0_6px_30px_rgba(17,24,39,0.05)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.42)] transition-all duration-300 hover:border-[#33C09E] ${className}`}
     >
-      {/* Optional Animated BorderBeam Sweep (Magic UI style) */}
+      {/* BorderBeam Conic Sweep */}
       {withBorderBeam && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-[1px] rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
-            padding: '1px',
+            padding: '1.5px',
             mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
             WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
             maskComposite: 'exclude',
@@ -80,7 +80,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
             className="border-beam-ring absolute -inset-[100%]"
             style={{
               background:
-                'conic-gradient(from 0deg, transparent 0deg 280deg, rgba(229, 192, 123, 0.85) 325deg, rgba(125, 211, 252, 0.7) 350deg, transparent 360deg)',
+                'conic-gradient(from 0deg, transparent 0deg 275deg, #33C09E 325deg, #6FC3A8 350deg, transparent 360deg)',
             }}
           />
         </div>

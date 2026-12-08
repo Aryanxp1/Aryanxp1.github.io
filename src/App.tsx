@@ -20,6 +20,12 @@ gsap.registerPlugin(ScrollTrigger);
 const SECTION_IDS = ['hero', 'systems', 'capabilities', 'archive', 'milestones', 'contact'];
 
 export function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const saved = window.localStorage.getItem('portfolio-theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
+
   const [reducedMotion, setReducedMotion] = useState<boolean>(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -32,6 +38,23 @@ export function App() {
 
   const lenisRef = useRef<Lenis | null>(null);
   const scrollProgressRef = useRef<number>(0);
+
+  // Sync Tailwind 'dark' class and localStorage
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+      root.style.colorScheme = 'dark';
+    } else {
+      root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+    }
+    window.localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   // Sync Lenis smooth inertia scroll with GSAP ScrollTrigger
   useEffect(() => {
@@ -132,22 +155,25 @@ export function App() {
 
   return (
     <ClickSpark reducedMotion={reducedMotion}>
-      <div className="relative min-h-screen bg-[#070709] text-[#F5F2EB] selection:bg-[#E5C07B] selection:text-[#070709]">
+      <div className="relative min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[#33C09E] selection:text-[#090B0E]">
         {!bootReady && (
           <Preloader onComplete={handleBootComplete} reducedMotion={reducedMotion} />
         )}
 
-        {/* OGL GLSL Simplex Aurora + Masked Dot Matrix */}
-        <AuroraWebGL reducedMotion={reducedMotion} scrollProgressRef={scrollProgressRef} />
+        {/* Theme-Reactive OGL GLSL Aurora + Dot Matrix */}
+        <AuroraWebGL
+          theme={theme}
+          reducedMotion={reducedMotion}
+          scrollProgressRef={scrollProgressRef}
+        />
 
-        {/* Subtle Film Grain */}
-        <div className="film-grain" aria-hidden="true" />
-
-        {/* Minimalist Top Bar */}
+        {/* Top Bar with Dark Mode Toggle */}
         <Navbar
           scrollPercent={scrollPercent}
           activeSection={activeSection}
+          theme={theme}
           reducedMotion={reducedMotion}
+          onToggleTheme={toggleTheme}
           onToggleMotion={() => setReducedMotion((m) => !m)}
           onOpenPalette={() => setPaletteOpen(true)}
           onNavigate={scrollToSection}
@@ -157,6 +183,7 @@ export function App() {
         <main className="relative z-10">
           <Hero
             ready={bootReady}
+            theme={theme}
             reducedMotion={reducedMotion}
             onNavigate={scrollToSection}
             onOpenTerminal={() => scrollToSection('interactive-shell')}
@@ -175,14 +202,21 @@ export function App() {
           <ContactFooter reducedMotion={reducedMotion} onScrollTop={scrollToTop} />
         </div>
 
-        {/* macOS-style Magnification Floating Dock */}
-        <FloatingDock activeSection={activeSection} onNavigate={scrollToSection} />
+        {/* macOS Magnification Floating Dock */}
+        <FloatingDock
+          activeSection={activeSection}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onNavigate={scrollToSection}
+        />
 
         {/* Command Palette */}
         <CommandPalette
           open={paletteOpen}
+          theme={theme}
           onClose={() => setPaletteOpen(false)}
           onNavigate={scrollToSection}
+          onToggleTheme={toggleTheme}
           onToggleMotion={() => setReducedMotion((m) => !m)}
           reducedMotion={reducedMotion}
         />

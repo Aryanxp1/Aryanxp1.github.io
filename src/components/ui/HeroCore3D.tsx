@@ -2,10 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 interface HeroCore3DProps {
+  theme: 'light' | 'dark';
   reducedMotion: boolean;
 }
 
-export const HeroCore3D: React.FC<HeroCore3DProps> = ({ reducedMotion }) => {
+export const HeroCore3D: React.FC<HeroCore3DProps> = ({ theme, reducedMotion }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -13,7 +14,7 @@ export const HeroCore3D: React.FC<HeroCore3DProps> = ({ reducedMotion }) => {
     if (!container) return;
 
     const width = container.clientWidth || 380;
-    const height = container.clientHeight || 320;
+    const height = container.clientHeight || 280;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -30,69 +31,70 @@ export const HeroCore3D: React.FC<HeroCore3DProps> = ({ reducedMotion }) => {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(0, 0, 5.4);
 
-    // Lighting: warm champagne key + glacier rim
-    const ambient = new THREE.AmbientLight(0xf5f2eb, 0.55);
+    const isDark = theme === 'dark';
+
+    const ambient = new THREE.AmbientLight(0xffffff, isDark ? 0.65 : 1.0);
     scene.add(ambient);
 
-    const keyLight = new THREE.PointLight(0xe5c07b, 22, 20);
+    const keyLight = new THREE.PointLight(0x33c09e, 24, 20);
     keyLight.position.set(3.5, 3.2, 4.2);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x7dd3fc, 16, 20);
+    const rimLight = new THREE.PointLight(isDark ? 0x6fc3a8 : 0x111827, 14, 20);
     rimLight.position.set(-3.8, -2.5, 3.0);
     scene.add(rimLight);
 
     const root = new THREE.Group();
     scene.add(root);
 
-    // 1. Solid Obsidian Faceted Icosahedron Core
+    // 1. Solid Faceted Core
     const coreGeo = new THREE.IcosahedronGeometry(1.18, 1);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x11131a,
-      metalness: 0.78,
-      roughness: 0.24,
+      color: isDark ? 0x111827 : 0x1e293b,
+      metalness: 0.72,
+      roughness: 0.25,
       flatShading: true,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     root.add(coreMesh);
 
-    // 2. Crisp Champagne Wireframe Cage around Core
+    // 2. Crisp Bifrost Mint-Emerald Wireframe Cage
     const edgeGeo = new THREE.EdgesGeometry(coreGeo);
     const edgeMat = new THREE.LineBasicMaterial({
-      color: 0xe5c07b,
+      color: 0x33c09e,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.88,
     });
     const edgeLines = new THREE.LineSegments(edgeGeo, edgeMat);
-    edgeLines.scale.setScalar(1.015);
+    edgeLines.scale.setScalar(1.018);
     root.add(edgeLines);
 
     // 3. Dual Architectural Gimbal Rings
-    const ringGeo1 = new THREE.TorusGeometry(1.68, 0.018, 16, 96);
+    const ringGeo1 = new THREE.TorusGeometry(1.68, 0.02, 16, 96);
     const ringMat1 = new THREE.MeshStandardMaterial({
-      color: 0xf5f2eb,
-      metalness: 0.85,
-      roughness: 0.2,
+      color: isDark ? 0xf9fafb : 0x111827,
+      metalness: 0.75,
+      roughness: 0.22,
     });
     const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
     ring1.rotation.x = Math.PI * 0.34;
     ring1.rotation.y = Math.PI * 0.18;
     root.add(ring1);
 
-    const ringGeo2 = new THREE.TorusGeometry(1.96, 0.014, 16, 96);
+    const ringGeo2 = new THREE.TorusGeometry(1.96, 0.016, 16, 96);
     const ringMat2 = new THREE.MeshStandardMaterial({
-      color: 0x7dd3fc,
-      metalness: 0.7,
-      roughness: 0.28,
+      color: 0x33c09e,
+      metalness: 0.65,
+      roughness: 0.25,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.85,
     });
     const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
     ring2.rotation.x = -Math.PI * 0.28;
     ring2.rotation.z = Math.PI * 0.25;
     root.add(ring2);
 
-    // 4. Precision Coordinate Particle Halo
+    // 4. Coordinate Node Cloud
     const nodeCount = 90;
     const positions = new Float32Array(nodeCount * 3);
     for (let i = 0; i < nodeCount; i++) {
@@ -106,15 +108,14 @@ export const HeroCore3D: React.FC<HeroCore3DProps> = ({ reducedMotion }) => {
     const ptsGeo = new THREE.BufferGeometry();
     ptsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const ptsMat = new THREE.PointsMaterial({
-      color: 0xe5c07b,
-      size: 0.042,
+      color: isDark ? 0x6fc3a8 : 0x047857,
+      size: 0.045,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.8,
     });
     const points = new THREE.Points(ptsGeo, ptsMat);
     root.add(points);
 
-    // Interactive Drag & Pointer Steering
     let dragging = false;
     let prevX = 0;
     let prevY = 0;
@@ -155,7 +156,7 @@ export const HeroCore3D: React.FC<HeroCore3DProps> = ({ reducedMotion }) => {
     const onResize = () => {
       if (!container) return;
       const w = container.clientWidth || 380;
-      const h = container.clientHeight || 320;
+      const h = container.clientHeight || 280;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -217,13 +218,13 @@ export const HeroCore3D: React.FC<HeroCore3DProps> = ({ reducedMotion }) => {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [reducedMotion]);
+  }, [theme, reducedMotion]);
 
   return (
     <div
       ref={mountRef}
       title="Drag to rotate 3D core"
-      className="h-[260px] w-full cursor-grab active:cursor-grabbing sm:h-[300px]"
+      className="h-[250px] w-full cursor-grab active:cursor-grabbing sm:h-[285px]"
     />
   );
 };

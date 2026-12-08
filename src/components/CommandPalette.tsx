@@ -1,19 +1,23 @@
 import React, { useEffect, useState } from 'react';
-import { Search, ArrowUpRight, X, Sparkles, Compass } from 'lucide-react';
+import { Search, ArrowUpRight, X, Sparkles, Compass, Sun, Moon } from 'lucide-react';
 import { FLAGSHIP_SYSTEMS, PROFILE } from '../data/portfolio';
 
 interface CommandPaletteProps {
   open: boolean;
+  theme: 'light' | 'dark';
   onClose: () => void;
   onNavigate: (id: string) => void;
+  onToggleTheme: () => void;
   onToggleMotion: () => void;
   reducedMotion: boolean;
 }
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   open,
+  theme,
   onClose,
   onNavigate,
+  onToggleTheme,
   onToggleMotion,
   reducedMotion,
 }) => {
@@ -28,9 +32,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const q = query.trim().toLowerCase();
 
   const sections = [
-    { id: 'hero', label: '00 · Overview & Dossier' },
+    { id: 'hero', label: '00 · Overview & 3D Core' },
     { id: 'systems', label: '01 · Selected Systems' },
-    { id: 'capabilities', label: '02 · Expertise & Shell' },
+    { id: 'capabilities', label: '02 · Expertise, 3D Sphere & Shell' },
     { id: 'archive', label: '03 · Extended Archive' },
     { id: 'milestones', label: '04 · Track Record' },
     { id: 'contact', label: '05 · Contact' },
@@ -45,27 +49,27 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[110] flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-md"
+      className="fixed inset-0 z-[110] flex items-start justify-center bg-black/55 px-4 pt-20 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0D0E12] shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5">
-          <Search className="h-4 w-4 text-[#E5C07B]" />
+        <div className="flex items-center gap-3 border-b border-[var(--border-line)] px-4 py-3.5">
+          <Search className="h-4 w-4 text-[#33C09E]" />
           <input
             autoFocus
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to section, system, or link..."
-            className="w-full bg-transparent text-xs text-[#F5F2EB] placeholder:text-[#6B6B76] focus:outline-none"
+            placeholder="Jump to section, system, or toggle theme..."
+            className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
           <button
             onClick={onClose}
             aria-label="Close command palette"
-            className="rounded p-1 text-[#A1A1AA] hover:text-[#F5F2EB]"
+            className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -74,7 +78,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div className="max-h-[420px] space-y-4 overflow-y-auto p-4">
           {sections.length > 0 && (
             <div>
-              <div className="mb-2 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#6B6B76]">
+              <div className="mb-2 font-mono-tech text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-muted)]">
                 Navigation
               </div>
               <div className="space-y-1">
@@ -85,13 +89,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       onNavigate(s.id);
                       onClose();
                     }}
-                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-[#F5F2EB] transition-colors hover:bg-white/[0.05] hover:text-[#E5C07B]"
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-strong)]"
                   >
                     <span className="flex items-center gap-2">
-                      <Compass className="h-3.5 w-3.5 text-[#E5C07B]" />
+                      <Compass className="h-4 w-4 text-[#33C09E]" />
                       {s.label}
                     </span>
-                    <span className="font-mono-tech text-[10px] text-[#6B6B76]">JUMP</span>
+                    <span className="font-mono-tech text-[10px] text-[var(--text-muted)]">JUMP</span>
                   </button>
                 ))}
               </div>
@@ -100,7 +104,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
           {projects.length > 0 && (
             <div>
-              <div className="mb-2 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#6B6B76]">
+              <div className="mb-2 font-mono-tech text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-muted)]">
                 Flagship Repositories
               </div>
               <div className="space-y-1">
@@ -111,12 +115,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     target="_blank"
                     rel="noreferrer"
                     onClick={onClose}
-                    className="flex items-center justify-between rounded-lg px-3 py-2 text-xs text-[#F5F2EB] transition-colors hover:bg-white/[0.05] hover:text-[#E5C07B]"
+                    className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-strong)]"
                   >
                     <span>
-                      {p.name} <span className="text-[#A1A1AA]">— {p.tagline}</span>
+                      {p.name} <span className="text-[var(--text-muted)]">— {p.tagline}</span>
                     </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#6B6B76]" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                   </a>
                 ))}
               </div>
@@ -124,20 +128,36 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           )}
 
           <div>
-            <div className="mb-2 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#6B6B76]">
-              Quick Actions
+            <div className="mb-2 font-mono-tech text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              Preferences &amp; Links
             </div>
             <div className="space-y-1">
+              <button
+                onClick={() => {
+                  onToggleTheme();
+                  onClose();
+                }}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+              >
+                <span className="flex items-center gap-2">
+                  {theme === 'dark' ? (
+                    <Sun className="h-4 w-4 text-[#33C09E]" />
+                  ) : (
+                    <Moon className="h-4 w-4 text-[#047857]" />
+                  )}
+                  {theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                </span>
+              </button>
               <button
                 onClick={() => {
                   onToggleMotion();
                   onClose();
                 }}
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs text-[#F5F2EB] transition-colors hover:bg-white/[0.05]"
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
               >
                 <span className="flex items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5 text-[#7DD3FC]" />
-                  {reducedMotion ? 'Enable WebGL Shaders & Motion' : 'Switch to Reduced Motion'}
+                  <Sparkles className="h-4 w-4 text-[#33C09E]" />
+                  {reducedMotion ? 'Enable 3D & Shaders' : 'Switch to Reduced Motion'}
                 </span>
               </button>
               <a
@@ -145,10 +165,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 onClick={onClose}
-                className="flex items-center justify-between rounded-lg px-3 py-2 text-xs text-[#F5F2EB] transition-colors hover:bg-white/[0.05] hover:text-[#E5C07B]"
+                className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-strong)]"
               >
                 <span>Open LinkedIn Profile</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>

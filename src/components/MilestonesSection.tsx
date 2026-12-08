@@ -19,29 +19,29 @@ export const MilestonesSection: React.FC<MilestonesSectionProps> = ({ reducedMot
     <section
       id="milestones"
       ref={sectionRef}
-      className="relative border-t border-white/[0.1] py-24 md:py-32"
+      className="relative border-t border-[var(--border-line)] py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-14 max-w-2xl">
-          <div className="mb-3 flex items-center gap-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#E5C07B]">
+          <div className="mb-3 flex items-center gap-3 font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
             <span>04</span>
-            <span className="h-px w-8 bg-[#E5C07B]/50" />
-            <span className="text-[#A1A1AA]">Track Record</span>
+            <span className="h-px w-8 bg-[#33C09E]" />
+            <span className="text-[var(--text-muted)]">Track Record</span>
           </div>
-          <h2 className="font-display text-4xl font-bold tracking-tight text-[#F5F2EB] sm:text-5xl lg:text-6xl">
-            Hackathons, <span className="text-[#7DD3FC]">strategy</span> &amp; ship velocity.
+          <h2 className="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+            Hackathons, <span className="text-[var(--accent-strong)]">strategy</span> &amp; ship velocity.
           </h2>
         </div>
 
         <div className="relative pl-8 md:pl-12">
           <div
             aria-hidden="true"
-            className="absolute bottom-2 left-2.5 top-2 w-px bg-white/[0.12] md:left-4"
+            className="absolute bottom-2 left-2.5 top-2 w-px bg-[var(--border-line)] md:left-4"
           />
           <motion.div
             aria-hidden="true"
             style={reducedMotion ? undefined : { scaleY: spineScale }}
-            className="absolute bottom-2 left-2.5 top-2 w-[3px] origin-top bg-gradient-to-b from-[#E5C07B] to-[#7DD3FC] md:left-4"
+            className="absolute bottom-2 left-2.5 top-2 w-[3px] origin-top bg-gradient-to-b from-[#33C09E] to-[#047857] md:left-4"
           />
 
           <div className="space-y-6">
@@ -56,24 +56,24 @@ export const MilestonesSection: React.FC<MilestonesSectionProps> = ({ reducedMot
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[29px] top-8 h-3.5 w-3.5 rounded-full border-2 border-[#E5C07B] bg-[#070709] md:-left-[39px]"
+                  className="absolute -left-[29px] top-8 h-3.5 w-3.5 rounded-full border-2 border-[#33C09E] bg-[var(--bg-canvas)] md:-left-[39px]"
                 />
 
                 <SpotlightCard className="p-7 md:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono-tech text-xs font-bold tracking-[0.16em] text-[#E5C07B]">
+                    <span className="font-mono-tech text-xs font-bold tracking-[0.16em] text-[var(--accent-strong)]">
                       {m.date}
                     </span>
-                    <span className="rounded-full border border-white/[0.14] bg-[#07080B] px-3.5 py-1 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#7DD3FC]">
+                    <span className="rounded-full border border-[#33C09E]/40 bg-[var(--accent-wash)] px-3.5 py-1 font-mono-tech text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-strong)]">
                       {m.badge}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-2xl font-bold text-[#F5F2EB] md:text-3xl">
+                  <h3 className="mt-3 font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">
                     {m.title}
                   </h3>
-                  <div className="mt-1 font-mono-tech text-sm font-medium text-[#A1A1AA]">{m.org}</div>
-                  <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#B4B6C2]">
+                  <div className="mt-1 font-mono-tech text-sm font-semibold text-[var(--text-muted)]">{m.org}</div>
+                  <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
                     {m.detail}
                   </p>
                 </SpotlightCard>

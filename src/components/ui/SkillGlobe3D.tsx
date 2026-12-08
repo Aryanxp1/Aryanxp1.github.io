@@ -56,8 +56,7 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
   const [projected, setProjected] = useState<ProjectedPoint[]>([]);
 
   useEffect(() => {
-    const radius = 148;
-    // Precompute Fibonacci sphere coordinates
+    const radius = 144;
     const basePoints = SKILL_NODES.map((node, i) => {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / SKILL_NODES.length);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
@@ -89,9 +88,9 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
         const y2 = p.y * cosX - z1 * sinX;
         const z2 = z1 * cosX + p.y * sinX;
 
-        const depth = (z2 + radius) / (2 * radius); // 0 back -> 1 front
+        const depth = (z2 + radius) / (2 * radius);
         const scale = 0.68 + depth * 0.52;
-        const opacity = 0.26 + depth * 0.74;
+        const opacity = 0.32 + depth * 0.68;
 
         return {
           x: x1,
@@ -157,17 +156,16 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
   return (
     <div
       ref={boxRef}
-      title="Drag to spin 3D skill sphere · Click any skill to filter"
-      className="relative flex h-[360px] w-full select-none items-center justify-center overflow-hidden rounded-2xl border border-white/[0.14] bg-[#090B0F] cursor-grab active:cursor-grabbing"
+      title="Drag to rotate 3D skill sphere · Click any skill"
+      className="relative flex h-[350px] w-full select-none items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-[0_6px_30px_rgba(17,24,39,0.05)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.42)] cursor-grab active:cursor-grabbing"
     >
-      {/* Subtle Concentric Orbital Rings */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[290px] w-[290px] rounded-full border border-white/[0.06]"
+        className="pointer-events-none absolute h-[280px] w-[280px] rounded-full border border-[var(--border-line)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[210px] w-[210px] rounded-full border border-dashed border-[#E5C07B]/20"
+        className="pointer-events-none absolute h-[200px] w-[200px] rounded-full border border-dashed border-[#33C09E]/35"
       />
 
       <div className="relative h-0 w-0">
@@ -185,8 +183,8 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
               }}
               className={`absolute whitespace-nowrap rounded-full border px-3 py-1 font-display text-xs font-bold transition-colors ${
                 highlighted
-                  ? 'border-[#E5C07B] bg-[#E5C07B] text-[#070709] shadow-[0_0_20px_rgba(229,192,123,0.4)]'
-                  : 'border-white/[0.16] bg-[#12151D]/95 text-[#F5F2EB] hover:border-[#7DD3FC]'
+                  ? 'border-[#33C09E] bg-[#33C09E] text-[#090B0E] shadow-[0_4px_18px_rgba(51,192,158,0.35)]'
+                  : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[#33C09E]'
               }`}
             >
               {pt.node.label}
@@ -195,9 +193,9 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
         })}
       </div>
 
-      <div className="pointer-events-none absolute bottom-3.5 left-4 right-4 flex items-center justify-between font-mono-tech text-[11px] font-medium text-[#A1A1AA]">
+      <div className="pointer-events-none absolute bottom-3.5 left-4 right-4 flex items-center justify-between font-mono-tech text-[11px] font-semibold text-[var(--text-muted)]">
         <span>3D INTERACTIVE STACK SPHERE</span>
-        <span className="text-[#E5C07B]">DRAG TO ROTATE</span>
+        <span className="text-[var(--accent-strong)]">DRAG TO ROTATE</span>
       </div>
     </div>
   );

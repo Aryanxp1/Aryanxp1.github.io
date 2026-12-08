@@ -63,24 +63,24 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
     <section
       id="systems"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/[0.1] py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-16"
+      className="relative overflow-hidden border-t border-[var(--border-line)] py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-16"
     >
       <div className="mx-auto mb-10 w-full max-w-7xl px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="mb-3 flex items-center gap-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#E5C07B]">
+            <div className="mb-3 flex items-center gap-3 font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
               <span>01</span>
-              <span className="h-px w-8 bg-[#E5C07B]/50" />
-              <span className="text-[#A1A1AA]">Selected Systems</span>
+              <span className="h-px w-8 bg-[#33C09E]" />
+              <span className="text-[var(--text-muted)]">Selected Systems</span>
             </div>
-            <h2 className="font-display text-4xl font-bold tracking-tight text-[#F5F2EB] sm:text-5xl lg:text-6xl">
-              Built to stay <span className="text-[#E5C07B]">verifiable</span> under load.
+            <h2 className="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+              Built to stay <span className="text-[var(--accent-strong)]">verifiable</span> under load.
             </h2>
           </div>
 
-          <div className="hidden items-center gap-3 rounded-full border border-white/[0.14] bg-[#0D0F14]/95 px-5 py-2.5 font-mono-tech text-sm font-semibold lg:flex">
-            <span className="text-[#A1A1AA]">UNIT</span>
-            <span className="text-[#E5C07B]">
+          <div className="hidden items-center gap-3 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] px-5 py-2.5 font-mono-tech text-sm font-bold shadow-sm lg:flex">
+            <span className="text-[var(--text-muted)]">UNIT</span>
+            <span className="text-[var(--accent-strong)]">
               {String(activeIndex + 1).padStart(2, '0')} / {String(FLAGSHIP_SYSTEMS.length).padStart(2, '0')}
             </span>
           </div>
@@ -101,37 +101,34 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
           >
             <div className="flex h-full flex-col justify-between">
               <div>
-                <div className="mb-4 flex items-center justify-between font-mono-tech text-xs font-semibold uppercase tracking-[0.14em]">
-                  <span className="text-[#A1A1AA]">
+                <div className="mb-4 flex items-center justify-between font-mono-tech text-xs font-bold uppercase tracking-[0.14em]">
+                  <span className="text-[var(--text-muted)]">
                     {proj.index} · {proj.category}
                   </span>
-                  <span
-                    className="rounded-full border px-3 py-1 text-xs font-bold"
-                    style={{ borderColor: `${proj.accent}60`, color: proj.accent }}
-                  >
+                  <span className="rounded-full border border-[#33C09E]/40 bg-[var(--accent-wash)] px-3 py-1 text-xs font-bold text-[var(--accent-strong)]">
                     {proj.year}
                   </span>
                 </div>
 
                 {/* Schematic Container */}
-                <div className="mb-6 h-44 w-full overflow-hidden rounded-xl border border-white/[0.12] bg-[#07080B] p-2.5 transition-transform duration-500 group-hover:scale-[1.015]">
+                <div className="mb-6 h-44 w-full overflow-hidden rounded-xl border border-[var(--border-line)] bg-[#090B0E] p-2.5 transition-transform duration-500 group-hover:scale-[1.015]">
                   <SystemDiagram type={proj.diagramType} accent={proj.accent} />
                 </div>
 
-                <h3 className="font-display text-2xl font-bold tracking-tight text-[#F5F2EB] md:text-3xl">
+                <h3 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] md:text-3xl">
                   {proj.name}
                 </h3>
-                <p className="mt-1.5 text-sm font-semibold text-[#E5C07B]">{proj.tagline}</p>
+                <p className="mt-1.5 text-sm font-bold text-[var(--accent-strong)]">{proj.tagline}</p>
 
-                <p className="mt-3 text-base leading-relaxed text-[#B4B6C2]">{proj.summary}</p>
+                <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">{proj.summary}</p>
               </div>
 
-              <div className="mt-6 border-t border-white/[0.1] pt-5">
+              <div className="mt-6 border-t border-[var(--border-line)] pt-5">
                 <div className="mb-5 flex flex-wrap gap-2">
                   {proj.metrics.map((metric) => (
                     <span
                       key={metric}
-                      className="rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[#F5F2EB]"
+                      className="rounded-lg border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--text-primary)]"
                     >
                       {metric}
                     </span>
@@ -141,9 +138,9 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <button
                     onClick={() => setSelectedSystem(proj)}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#F5F2EB] transition-colors hover:text-[#E5C07B]"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-strong)]"
                   >
-                    <Layers className="h-4 w-4 text-[#E5C07B]" />
+                    <Layers className="h-4 w-4 text-[#33C09E]" />
                     <span>Inspect Architecture</span>
                   </button>
 
@@ -153,7 +150,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                         href={proj.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F2EB] px-4 py-2 text-xs font-bold text-[#070709] transition-colors hover:bg-[#E5C07B]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-bg)] px-4 py-2 text-xs font-bold text-[var(--btn-text)] transition-colors hover:bg-[#33C09E] hover:text-[#090B0E]"
                       >
                         <span>Live</span>
                         <ArrowUpRight className="h-4 w-4" />
@@ -163,7 +160,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                       href={proj.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.16] px-4 py-2 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#E5C07B]/70"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-line)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[#33C09E]"
                     >
                       <span>Source</span>
                       <ArrowUpRight className="h-4 w-4" />
@@ -183,7 +180,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
             onClick={() => setSelectedSystem(null)}
           >
             <motion.div
@@ -191,35 +188,35 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full max-w-2xl rounded-2xl border border-white/[0.15] bg-[#0D0F14] p-7 shadow-2xl md:p-8"
+              className="relative w-full max-w-2xl rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] p-7 shadow-2xl md:p-8"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelectedSystem(null)}
                 aria-label="Close inspector"
-                className="absolute right-5 top-5 rounded-full border border-white/15 p-2 text-[#A1A1AA] transition-colors hover:border-[#E5C07B] hover:text-[#F5F2EB]"
+                className="absolute right-5 top-5 rounded-full border border-[var(--border-line)] p-2 text-[var(--text-muted)] transition-colors hover:border-[#33C09E] hover:text-[var(--text-primary)]"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[#E5C07B]">
+              <div className="font-mono-tech text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">
                 {selectedSystem.index} · Architecture Breakdown
               </div>
-              <h3 className="mt-2 font-display text-3xl font-bold text-[#F5F2EB]">
+              <h3 className="mt-2 font-display text-3xl font-bold text-[var(--text-primary)]">
                 {selectedSystem.name}
               </h3>
-              <p className="mt-1 text-base text-[#A1A1AA]">{selectedSystem.tagline}</p>
+              <p className="mt-1 text-base text-[var(--text-secondary)]">{selectedSystem.tagline}</p>
 
-              <div className="my-5 h-48 rounded-xl border border-white/[0.12] bg-[#07080B] p-3">
+              <div className="my-5 h-48 rounded-xl border border-[var(--border-line)] bg-[#090B0E] p-3">
                 <SystemDiagram type={selectedSystem.diagramType} accent={selectedSystem.accent} />
               </div>
 
-              <div className="rounded-xl border border-white/[0.12] bg-white/[0.03] p-5">
-                <div className="mb-2 flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-[0.14em] text-[#7DD3FC]">
+              <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-subtle)] p-5">
+                <div className="mb-2 flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-strong)]">
                   <Cpu className="h-4 w-4" />
                   <span>Design & Runtime Mechanics</span>
                 </div>
-                <p className="text-base leading-relaxed text-[#F5F2EB]/95">
+                <p className="text-base leading-relaxed text-[var(--text-primary)]">
                   {selectedSystem.architectureNote}
                 </p>
               </div>
@@ -228,20 +225,20 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                 {selectedSystem.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-white/[0.14] bg-[#07080B] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[#F5F2EB]"
+                    className="rounded-full border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[var(--text-primary)]"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/[0.1] pt-5">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-line)] pt-5">
                 {selectedSystem.liveUrl && (
                   <a
                     href={selectedSystem.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F5F2EB] px-6 py-3 text-xs font-bold text-[#070709] hover:bg-[#E5C07B]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-6 py-3 text-xs font-bold text-[var(--btn-text)] hover:bg-[#33C09E] hover:text-[#090B0E]"
                   >
                     <span>Open Live App</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -251,7 +248,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                   href={selectedSystem.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.16] px-6 py-3 text-xs font-bold text-[#F5F2EB] hover:border-[#E5C07B]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-line)] px-6 py-3 text-xs font-bold text-[var(--text-primary)] hover:border-[#33C09E]"
                 >
                   <span>View Repository</span>
                   <ArrowUpRight className="h-4 w-4" />
