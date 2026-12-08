@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Terminal, ChevronRight } from 'lucide-react';
 import { CAPABILITY_PILLARS, PROFILE } from '../data/portfolio';
 import { SpotlightCard } from './ui/SpotlightCard';
+import { SkillGlobe3D } from './ui/SkillGlobe3D';
 
 interface CapabilitiesMatrixProps {
   reducedMotion: boolean;
@@ -25,7 +26,7 @@ const COMMAND_OUTPUTS: Record<string, string[]> = {
     '[AI / ML]   PyTorch · Scikit-Learn · Ollama SLMs · FastEmbed ONNX · Qdrant Edge · Bifrost · Tavily',
     '[DATA/ECON] Pandas · NumPy · SciPy · Statsmodels · MoSPI CPI (Jevons + Laspeyres) · TabPFN',
     '[SYSTEMS]   C++20 · Rust · Python Stdlib (WAL/CRC32) · SQLite / SQLCipher AES-256 · FastAPI · Docker',
-    '[WEB/GAMES] TypeScript · React · Next.js · Vite · Tailwind · GSAP · Motion · Luau (Roblox 5v5)',
+    '[WEB/GAMES] TypeScript · React · Three.js · Next.js · Vite · Tailwind · GSAP · Motion · Luau',
   ],
   achievements: [
     '• 2nd Place — Syntax Siege ’25 (MMMUT CDC): Competed solo as "Aizen-x" vs 3-member teams.',
@@ -99,10 +100,10 @@ export const CapabilitiesMatrix: React.FC<CapabilitiesMatrixProps> = ({ reducedM
   return (
     <section
       id="capabilities"
-      className="relative border-t border-white/[0.06] py-24 md:py-32"
+      className="relative border-t border-white/[0.1] py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        {/* Header */}
+        {/* Uniform Bold Header */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -111,27 +112,23 @@ export const CapabilitiesMatrix: React.FC<CapabilitiesMatrixProps> = ({ reducedM
           className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div>
-            <div className="mb-3 flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#E5C07B]">
+            <div className="mb-3 flex items-center gap-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#E5C07B]">
               <span>02</span>
-              <span className="h-px w-8 bg-[#E5C07B]/40" />
-              <span className="text-[#A1A1AA]">Expertise & Interactive Shell</span>
+              <span className="h-px w-8 bg-[#E5C07B]/50" />
+              <span className="text-[#A1A1AA]">Expertise, 3D Stack & Shell</span>
             </div>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-5xl">
-              Full-spectrum{' '}
-              <span className="font-serif-editorial font-normal italic text-[#7DD3FC]">
-                engineering
-              </span>{' '}
-              stack.
+            <h2 className="font-display text-4xl font-bold tracking-tight text-[#F5F2EB] sm:text-5xl lg:text-6xl">
+              Full-spectrum <span className="text-[#7DD3FC]">engineering</span> stack.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-            From econometric inflation methodologies and chaos-tested AI gateways down to C++20 build graphs and WAL fsync persistence.
+          <p className="max-w-md text-base font-medium leading-relaxed text-[#B4B6C2]">
+            Spin the 3D skill sphere or pick a domain below to inspect tools, runtimes, and live dossier telemetry.
           </p>
         </motion.div>
 
-        {/* Split Interactive Matrix + Live Terminal */}
+        {/* Top Row: Domain Matrix + 3D Interactive Skill Sphere */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left 7 Cols: Domain Tabs + Tool Bento */}
+          {/* Left 7 Cols: Clear Domain Selector + Tool Cards */}
           <div className="flex flex-col gap-5 lg:col-span-7">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {CAPABILITY_PILLARS.map((pillar) => {
@@ -140,16 +137,16 @@ export const CapabilitiesMatrix: React.FC<CapabilitiesMatrixProps> = ({ reducedM
                   <button
                     key={pillar.id}
                     onClick={() => setActivePillar(pillar.id)}
-                    className={`rounded-xl border p-3.5 text-left transition-all duration-200 ${
+                    className={`rounded-2xl border p-4 text-left transition-all duration-200 ${
                       selected
-                        ? 'border-[#E5C07B]/60 bg-[#E5C07B]/10 text-[#F5F2EB]'
-                        : 'border-white/[0.08] bg-[#0D0E12]/70 text-[#A1A1AA] hover:border-white/20 hover:text-[#F5F2EB]'
+                        ? 'border-[#E5C07B] bg-[#E5C07B]/15 text-[#F5F2EB]'
+                        : 'border-white/[0.14] bg-[#0D0F14]/95 text-[#A1A1AA] hover:border-white/30 hover:text-[#F5F2EB]'
                     }`}
                   >
-                    <div className="font-mono-tech text-[10px] tracking-[0.16em] text-[#E5C07B]">
+                    <div className="font-mono-tech text-xs font-bold tracking-[0.14em] text-[#E5C07B]">
                       {pillar.num}
                     </div>
-                    <div className="mt-1 font-display text-sm font-semibold leading-snug">
+                    <div className="mt-1 font-display text-base font-bold leading-snug">
                       {pillar.title.split('&')[0].trim()}
                     </div>
                   </button>
@@ -157,104 +154,112 @@ export const CapabilitiesMatrix: React.FC<CapabilitiesMatrixProps> = ({ reducedM
               })}
             </div>
 
-            <SpotlightCard withBorderBeam={!reducedMotion} className="p-6 md:p-8">
-              <div className="border-b border-white/[0.08] pb-4">
-                <span className="font-mono-tech text-[11px] text-[#E5C07B]">
+            <SpotlightCard withBorderBeam={!reducedMotion} className="p-7 md:p-8">
+              <div className="border-b border-white/[0.1] pb-4">
+                <span className="font-mono-tech text-xs font-bold text-[#E5C07B]">
                   DOMAIN {currentPillar.num}
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-bold text-[#F5F2EB]">
+                <h3 className="mt-1 font-display text-2xl font-bold text-[#F5F2EB] md:text-3xl">
                   {currentPillar.title}
                 </h3>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-4 text-base leading-relaxed text-[#B4B6C2]">
                 {currentPillar.description}
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {currentPillar.tools.map((tool) => (
                   <div
                     key={tool.name}
-                    className="group flex items-start justify-between rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-[#E5C07B]/40"
+                    className="group flex items-start justify-between rounded-xl border border-white/[0.12] bg-[#07080B] p-4 transition-colors hover:border-[#E5C07B]/60"
                   >
                     <div>
-                      <div className="font-mono-tech text-xs font-medium text-[#F5F2EB] group-hover:text-[#E5C07B]">
+                      <div className="font-display text-sm font-bold text-[#F5F2EB] group-hover:text-[#E5C07B]">
                         {tool.name}
                       </div>
-                      <div className="mt-0.5 text-xs text-[#6B6B76]">{tool.role}</div>
+                      <div className="mt-0.5 text-sm text-[#A1A1AA]">{tool.role}</div>
                     </div>
-                    <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/15 transition-colors group-hover:text-[#E5C07B]" />
+                    <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-white/25 transition-colors group-hover:text-[#E5C07B]" />
                   </div>
                 ))}
               </div>
             </SpotlightCard>
           </div>
 
-          {/* Right 5 Cols: Interactive Terminal Dossier */}
-          <div id="interactive-shell" className="lg:col-span-5">
-            <SpotlightCard className="flex h-full flex-col justify-between p-0">
-              <div className="flex h-full flex-col justify-between">
-                <div className="flex items-center justify-between border-b border-white/[0.08] bg-white/[0.02] px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="ml-2 font-mono-tech text-[11px] text-[#A1A1AA]">
-                      aryan@mmmut:~/dossier
-                    </span>
+          {/* Right 5 Cols: 3D Interactive Skill Sphere + Live Terminal */}
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <SkillGlobe3D
+              activeDomain={activePillar}
+              onSelectDomain={setActivePillar}
+              reducedMotion={reducedMotion}
+            />
+
+            <div id="interactive-shell">
+              <SpotlightCard className="p-0">
+                <div className="flex flex-col justify-between">
+                  <div className="flex items-center justify-between border-b border-white/[0.1] bg-white/[0.03] px-5 py-3.5">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                      <span className="ml-2 font-mono-tech text-xs font-semibold text-[#F5F2EB]">
+                        aryan@mmmut:~/dossier
+                      </span>
+                    </div>
+                    <Terminal className="h-4 w-4 text-[#E5C07B]" />
                   </div>
-                  <Terminal className="h-3.5 w-3.5 text-[#E5C07B]" />
-                </div>
 
-                <div className="flex flex-wrap gap-1.5 border-b border-white/[0.06] bg-black/25 px-4 py-2.5">
-                  {['whoami', 'skills', 'achievements', 'chess', 'projects', 'contact'].map((cmd) => (
-                    <button
-                      key={cmd}
-                      onClick={() => runCommand(cmd)}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono-tech text-[10px] text-[#A1A1AA] transition-colors hover:border-[#E5C07B]/50 hover:text-[#F5F2EB]"
-                    >
-                      $ {cmd}
-                    </button>
-                  ))}
-                </div>
+                  <div className="flex flex-wrap gap-2 border-b border-white/[0.08] bg-black/30 px-4 py-3">
+                    {['whoami', 'skills', 'achievements', 'chess', 'projects', 'contact'].map((cmd) => (
+                      <button
+                        key={cmd}
+                        onClick={() => runCommand(cmd)}
+                        className="rounded-lg border border-white/[0.12] bg-white/[0.04] px-3 py-1 font-mono-tech text-xs font-semibold text-[#B4B6C2] transition-colors hover:border-[#E5C07B] hover:text-[#F5F2EB]"
+                      >
+                        $ {cmd}
+                      </button>
+                    ))}
+                  </div>
 
-                <div className="flex-1 space-y-4 overflow-y-auto p-4 font-mono-tech text-xs leading-relaxed max-h-[370px]">
-                  {history.length === 0 && (
-                    <div className="text-[#6B6B76]">
-                      Buffer cleared. Type <span className="text-[#E5C07B]">help</span> or click a command pill.
-                    </div>
-                  )}
-                  {history.map((entry, i) => (
-                    <div key={`${entry.cmd}-${i}`}>
-                      <div className="flex items-center gap-2 text-[#E5C07B]">
-                        <span>❯</span>
-                        <span className="text-[#F5F2EB]">{entry.cmd}</span>
+                  <div className="max-h-[220px] space-y-3 overflow-y-auto p-5 font-mono-tech text-xs leading-relaxed">
+                    {history.length === 0 && (
+                      <div className="text-[#A1A1AA]">
+                        Buffer cleared. Type <span className="text-[#E5C07B]">help</span> or click a command pill.
                       </div>
-                      <div className="mt-1 space-y-1 pl-4 text-[#A1A1AA]">
-                        {entry.lines.map((line, j) => (
-                          <div key={j}>{line}</div>
-                        ))}
+                    )}
+                    {history.map((entry, i) => (
+                      <div key={`${entry.cmd}-${i}`}>
+                        <div className="flex items-center gap-2 font-bold text-[#E5C07B]">
+                          <span>❯</span>
+                          <span className="text-[#F5F2EB]">{entry.cmd}</span>
+                        </div>
+                        <div className="mt-1 space-y-1 pl-4 text-[#B4B6C2]">
+                          {entry.lines.map((line, j) => (
+                            <div key={j}>{line}</div>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
 
-                <form
-                  onSubmit={handleSubmit}
-                  className="flex items-center gap-2 border-t border-white/[0.08] bg-black/30 px-4 py-3 font-mono-tech text-xs"
-                >
-                  <span className="text-[#E5C07B]">❯</span>
-                  <input
-                    type="text"
-                    value={inputCmd}
-                    onChange={(e) => setInputCmd(e.target.value)}
-                    placeholder="Type a command (help, skills, chess)..."
-                    aria-label="Interactive portfolio terminal input"
-                    className="w-full bg-transparent text-[#F5F2EB] placeholder:text-[#6B6B76] focus:outline-none"
-                  />
-                </form>
-              </div>
-            </SpotlightCard>
+                  <form
+                    onSubmit={handleSubmit}
+                    className="flex items-center gap-2.5 border-t border-white/[0.1] bg-black/40 px-5 py-3.5 font-mono-tech text-xs"
+                  >
+                    <span className="font-bold text-[#E5C07B]">❯</span>
+                    <input
+                      type="text"
+                      value={inputCmd}
+                      onChange={(e) => setInputCmd(e.target.value)}
+                      placeholder="Type a command (help, skills, chess)..."
+                      aria-label="Interactive portfolio terminal input"
+                      className="w-full bg-transparent text-sm text-[#F5F2EB] placeholder:text-[#6B6B76] focus:outline-none"
+                    />
+                  </form>
+                </div>
+              </SpotlightCard>
+            </div>
           </div>
         </div>
       </div>
