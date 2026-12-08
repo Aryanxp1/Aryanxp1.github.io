@@ -51,7 +51,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({ reducedMotion })
                   onClick={() => setFilter(cat)}
                   className={`rounded-full border-2 px-5 py-2.5 text-xs font-bold transition-all ${
                     active
-                      ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E]'
+                      ? 'border-[#047857] bg-[#33C09E] text-[#090B0E]'
                       : 'border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#33C09E]'
                   }`}
                 >

@@ -169,7 +169,7 @@ export const Hero: React.FC<HeroProps> = ({
             >
               <button
                 onClick={() => onNavigate('systems')}
-                className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#090B0E] bg-[#33C09E] px-7 py-4 text-sm font-bold text-[#090B0E] shadow-[0_4px_0_#090B0E] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#6FC3A8]"
+                className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#047857] bg-[#33C09E] px-7 py-4 text-sm font-bold text-[#090B0E] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#6FC3A8]"
               >
                 <span>Explore Selected Work</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -239,7 +239,7 @@ export const Hero: React.FC<HeroProps> = ({
                         onClick={() => setActiveTab(tab.id)}
                         className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition-all ${
                           active
-                            ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E]'
+                            ? 'border-[#047857] bg-[#33C09E] text-[#090B0E]'
                             : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[#33C09E] hover:text-[var(--text-primary)]'
                         }`}
                       >

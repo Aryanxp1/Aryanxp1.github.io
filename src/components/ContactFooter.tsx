@@ -50,7 +50,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ reducedMotion, onS
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <button
               onClick={copyEmail}
-              className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#090B0E] bg-[#33C09E] px-7 py-4 text-sm font-bold text-[#090B0E] shadow-[0_4px_0_#090B0E] transition-all hover:-translate-y-0.5 hover:bg-[#6FC3A8]"
+              className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#047857] bg-[#33C09E] px-7 py-4 text-sm font-bold text-[#090B0E] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#6FC3A8]"
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               <span>{copied ? 'Email Copied' : PROFILE.email}</span>

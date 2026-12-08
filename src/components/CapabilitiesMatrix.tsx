@@ -136,7 +136,7 @@ export const CapabilitiesMatrix: React.FC<CapabilitiesMatrixProps> = ({ reducedM
                     onClick={() => setActivePillar(pillar.id)}
                     className={`rounded-2xl border-2 p-4 text-left transition-all duration-200 ${
                       selected
-                        ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E]'
+                        ? 'border-[#047857] bg-[#33C09E] text-[#090B0E]'
                         : 'border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#33C09E]'
                     }`}
                   >

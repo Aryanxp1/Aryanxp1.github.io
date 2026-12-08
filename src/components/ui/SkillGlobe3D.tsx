@@ -183,7 +183,7 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
               }}
               className={`absolute whitespace-nowrap rounded-full border-2 px-3 py-1 font-display text-xs font-bold transition-colors ${
                 highlighted
-                  ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E] shadow-[0_4px_18px_rgba(51,192,158,0.35)]'
+                  ? 'border-[#047857] bg-[#33C09E] text-[#090B0E] shadow-[0_4px_18px_rgba(51,192,158,0.35)]'
                   : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[#33C09E]'
               }`}
             >

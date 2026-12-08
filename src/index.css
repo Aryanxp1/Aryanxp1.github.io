@@ -7,22 +7,22 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  /* Bifrost Dim-White Light Palette (Easy on Eyes, Crisp Black Outlines) */
-  --bg-canvas: #ecebe6;
-  --bg-surface: #f4f3ef;
-  --bg-subtle: #e4e3dd;
-  --border-line: #181a1f;
-  --border-muted: #c7c5be;
-  --border-strong: #181a1f;
+  /* Bifrost Dim-White Light Palette (Soft Architectural Borders) */
+  --bg-canvas: #f1f1ec;
+  --bg-surface: #f7f7f3;
+  --bg-subtle: #e7e8e3;
+  --border-line: #cfd5d2;
+  --border-muted: #dce1de;
+  --border-strong: #9ca7a3;
   --text-primary: #14171c;
   --text-secondary: #3f4550;
   --text-muted: #646a75;
   --accent: #33c09e;
   --accent-strong: #047857;
   --accent-soft: #6fc3a8;
-  --accent-wash: #d9efe7;
+  --accent-wash: #dff2eb;
   --btn-bg: #14171c;
-  --btn-text: #dcdad3;
+  --btn-text: #ecebe6;
 }
 
 .dark {
