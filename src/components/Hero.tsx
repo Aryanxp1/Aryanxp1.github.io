@@ -37,7 +37,7 @@ const ROLE_TABS = [
     headline: 'Autonomous Agent Reliability & Offline RAG',
     detail:
       'Built Illuminati (Bifrost × Tavily chaos arena, 12/12 suites) and EdgeMed (AES-256 SQLCipher + 384-d Qdrant Edge memory).',
-    highlights: ['365 verified commits', '12/12 chaos suites', '77/77 pytest edge tests'],
+    highlights: ['365 verified commits', '12/12 chaos suites'],
   },
   {
     id: 'econ',
@@ -45,7 +45,7 @@ const ROLE_TABS = [
     headline: 'Statistically Defensible Price Indices',
     detail:
       'Engineered VayuSutra-APIx (SIH 2026) implementing MoSPI CPI 2024 Jevons geometric means and modified Laspeyres weighting.',
-    highlights: ['SIH 2026 · SIH26056', 'MoSPI CPI 2024 spec', 'DGCA reconciliation'],
+    highlights: ['SIH 2026 · SIH26056', 'MoSPI CPI 2024'],
   },
   {
     id: 'sys',
@@ -53,7 +53,7 @@ const ROLE_TABS = [
     headline: 'Zero-Dependency Engines & Durability',
     detail:
       'Built ImpactTrace (single-file C++20 CMake/CTest analyzer), FORGE (WAL + fsync + CRC32), and Lockdown (31-table offline OS).',
-    highlights: ['C++20 · 0 runtime deps', 'WAL + CRC32 integrity', '31 SQLite tables'],
+    highlights: ['C++20 · 0 deps', 'WAL + CRC32'],
   },
   {
     id: 'chess',
@@ -61,7 +61,7 @@ const ROLE_TABS = [
     headline: 'Algorithmic Depth Under Pressure',
     detail:
       '2nd Place at Syntax Siege ’25 solo as “Aizen-x” vs 3-member teams · Ambassador, The Malaviyan Chess Society.',
-    highlights: ['2nd Place Syntax Siege', 'LeetCode @aizen_xp', 'Inter-School Champion'],
+    highlights: ['2nd Place Syntax Siege', 'LeetCode @aizen_xp'],
   },
 ];
 
@@ -99,12 +99,10 @@ export const Hero: React.FC<HeroProps> = ({
   });
 
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-28 pb-6 md:pt-32"
-    >
-      <div className="mx-auto w-full max-w-7xl flex-1 px-6 md:px-10">
-        {/* Top Context Ribbon */}
+    <section id="hero" className="relative overflow-hidden pt-28 md:pt-32">
+      {/* Clean Uncluttered First Viewport */}
+      <div className="mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-7xl flex-col justify-center px-6 pb-12 md:px-10">
+        {/* Subtle Top Metadata Line */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={ready ? { opacity: 1, y: 0 } : undefined}
@@ -114,7 +112,7 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="flex items-center gap-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#33C09E]" />
             <span className="shiny-text font-bold">
-              Open to AI Systems, Quantitative Data & Systems Roles
+              Open to AI Systems, Quantitative Data &amp; Systems Roles
             </span>
           </div>
           <div className="flex items-center gap-3 font-mono-tech text-xs text-[var(--text-muted)]">
@@ -124,9 +122,9 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </motion.div>
 
-        {/* Balanced 12-Col Grid */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left 7 Cols */}
+        {/* Clean 2-Column Hero */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+          {/* Left 7 Cols: Focused Title, Subtitle, CTAs */}
           <div className="min-w-0 lg:col-span-7">
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 10 }}
@@ -141,7 +139,7 @@ export const Hero: React.FC<HeroProps> = ({
               />
             </motion.div>
 
-            <h1 className="font-display text-[clamp(2.75rem,5.2vw,4.85rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]">
+            <h1 className="font-display text-[clamp(2.65rem,5vw,4.65rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[var(--text-primary)]">
               <BlurText
                 text="Aryan Vishwakarma"
                 delay={0.08}
@@ -152,8 +150,8 @@ export const Hero: React.FC<HeroProps> = ({
             <motion.p
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               animate={ready ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.7, delay: 0.25 }}
-              className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-[var(--text-secondary)] sm:text-xl"
+              transition={{ duration: 0.7, delay: 0.22 }}
+              className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-[var(--text-secondary)] sm:text-xl"
             >
               I architect{' '}
               <span className="font-bold text-[var(--text-primary)]">statistically defensible</span>{' '}
@@ -166,8 +164,8 @@ export const Hero: React.FC<HeroProps> = ({
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               animate={ready ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              transition={{ duration: 0.7, delay: 0.32 }}
+              className="mt-9 flex flex-wrap items-center gap-4"
             >
               <button
                 onClick={() => onNavigate('systems')}
@@ -196,32 +194,9 @@ export const Hero: React.FC<HeroProps> = ({
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </motion.div>
-
-            {/* Uniform Key Telemetry Boxes with Thick Outlines */}
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={ready ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.75, delay: 0.45 }}
-              className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4"
-            >
-              {PROFILE.telemetry.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border-2 border-[var(--border-line)] bg-[var(--bg-surface)] p-4 shadow-sm transition-colors hover:border-[#33C09E]"
-                >
-                  <div className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-                    {item.value}
-                  </div>
-                  <div className="mt-1 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-strong)]">
-                    {item.label}
-                  </div>
-                  <div className="mt-1 text-xs leading-snug text-[var(--text-muted)]">{item.note}</div>
-                </div>
-              ))}
-            </motion.div>
           </div>
 
-          {/* Right 5 Cols: Clean Executive Dossier Card (No 3D Ball) */}
+          {/* Right 5 Cols: Well-Proportioned Dossier Card */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 20 }}
             animate={ready ? { opacity: 1, scale: 1, y: 0 } : undefined}
@@ -231,17 +206,17 @@ export const Hero: React.FC<HeroProps> = ({
             <SpotlightCard
               withBorderBeam={!reducedMotion}
               tiltEnabled={!reducedMotion}
-              className="p-7 md:p-8"
+              className="p-6 md:p-7"
             >
-              <div className="flex items-center justify-between gap-4 border-b-2 border-[var(--border-line)] pb-5">
+              <div className="flex items-center justify-between gap-4 border-b-2 border-[var(--border-line)] pb-4">
                 <div className="flex items-center gap-3.5">
                   <img
                     src={PROFILE.avatarUrl}
                     alt={PROFILE.name}
-                    className="h-16 w-16 rounded-2xl border-2 border-[var(--border-line)] object-cover"
+                    className="h-14 w-14 rounded-2xl border-2 border-[var(--border-line)] object-cover"
                   />
                   <div>
-                    <div className="font-display text-xl font-bold text-[var(--text-primary)]">
+                    <div className="font-display text-lg font-bold text-[var(--text-primary)]">
                       {PROFILE.name}
                     </div>
                     <div className="font-mono-tech text-xs font-semibold text-[var(--text-muted)]">
@@ -254,8 +229,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </span>
               </div>
 
-              {/* Interactive Focus Switcher */}
-              <div className="mt-5">
+              <div className="mt-4">
                 <div className="mb-3 flex flex-wrap gap-2">
                   {ROLE_TABS.map((tab) => {
                     const active = tab.id === activeTab;
@@ -263,7 +237,7 @@ export const Hero: React.FC<HeroProps> = ({
                       <button
                         key={tab.id}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`rounded-xl border-2 px-3.5 py-1.5 text-xs font-bold transition-all ${
+                        className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition-all ${
                           active
                             ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E]'
                             : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[#33C09E] hover:text-[var(--text-primary)]'
@@ -275,14 +249,14 @@ export const Hero: React.FC<HeroProps> = ({
                   })}
                 </div>
 
-                <div className="rounded-xl border-2 border-[var(--border-line)] bg-[var(--bg-subtle)] p-5">
-                  <div className="font-display text-lg font-bold text-[var(--text-primary)]">
+                <div className="rounded-xl border-2 border-[var(--border-line)] bg-[var(--bg-subtle)] p-4">
+                  <div className="font-display text-base font-bold text-[var(--text-primary)]">
                     {currentTab.headline}
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {currentTab.detail}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {currentTab.highlights.map((h) => (
                       <span
                         key={h}
@@ -296,7 +270,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </div>
 
-              <div className="mt-5 space-y-2.5 border-b-2 border-[var(--border-line)] pb-5 text-sm font-semibold text-[var(--text-secondary)]">
+              <div className="mt-4 space-y-2 border-b-2 border-[var(--border-line)] pb-4 text-sm font-semibold text-[var(--text-secondary)]">
                 <div className="flex items-center gap-2.5">
                   <Trophy className="h-4 w-4 shrink-0 text-[#33C09E]" />
                   <span>2nd Place · Syntax Siege ’25 (Solo “Aizen-x”)</span>
@@ -307,7 +281,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between text-sm font-bold">
+              <div className="mt-4 flex items-center justify-between text-sm font-bold">
                 <a
                   href={PROFILE.links.leetcode}
                   target="_blank"
@@ -341,8 +315,31 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
       </div>
 
-      {/* Scroll-Velocity Kinetic Marquee */}
-      <div className="mt-14 overflow-hidden border-y-2 border-[var(--border-line)] bg-[var(--bg-surface)] py-4">
+      {/* Moved Below Fold ("Downside Page"): Telemetry Metrics Strip + Marquee */}
+      <div className="border-t-2 border-[var(--border-line)] bg-[var(--bg-subtle)]/40 py-14">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PROFILE.telemetry.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-2xl border-2 border-[var(--border-line)] bg-[var(--bg-surface)] p-6 shadow-sm transition-colors hover:border-[#33C09E]"
+              >
+                <div className="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+                  {item.value}
+                </div>
+                <div className="mt-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-strong)]">
+                  {item.label}
+                </div>
+                <div className="mt-1.5 text-sm leading-snug text-[var(--text-secondary)]">
+                  {item.note}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="overflow-hidden border-y-2 border-[var(--border-line)] bg-[var(--bg-surface)] py-4">
         <motion.div
           ref={marqueeRef}
           style={reducedMotion ? undefined : { x: marqueeX }}

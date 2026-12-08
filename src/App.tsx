@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AuroraWebGL } from './components/ui/AuroraWebGL';
 import { ClickSpark } from './components/ui/ClickSpark';
-import { FloatingDock } from './components/ui/FloatingDock';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -200,14 +199,6 @@ export function App() {
         <div className="relative z-10">
           <ContactFooter reducedMotion={reducedMotion} onScrollTop={scrollToTop} />
         </div>
-
-        {/* macOS Magnification Floating Dock */}
-        <FloatingDock
-          activeSection={activeSection}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onNavigate={scrollToSection}
-        />
 
         {/* Command Palette */}
         <CommandPalette

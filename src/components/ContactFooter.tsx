@@ -24,7 +24,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ reducedMotion, onS
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden border-t border-[var(--border-line)] bg-[var(--bg-surface)] pt-24 pb-28"
+      className="relative overflow-hidden border-t border-[var(--border-line)] bg-[var(--bg-surface)] pt-24 pb-16"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <motion.div
