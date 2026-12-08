@@ -56,17 +56,24 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
   const [projected, setProjected] = useState<ProjectedPoint[]>([]);
 
   useEffect(() => {
-    const radius = 144;
-    const basePoints = SKILL_NODES.map((node, i) => {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / SKILL_NODES.length);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      return {
-        x: radius * Math.sin(phi) * Math.cos(theta),
-        y: radius * Math.sin(phi) * Math.sin(theta),
-        z: radius * Math.cos(phi),
-        node,
-      };
-    });
+    const el = boxRef.current;
+    const measureRadius = () => {
+      const w = el?.clientWidth || 320;
+      return Math.max(92, Math.min(144, (w - 96) / 2));
+    };
+    let radius = measureRadius();
+    const computeBasePoints = (r: number) =>
+      SKILL_NODES.map((node, i) => {
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / SKILL_NODES.length);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        return {
+          x: r * Math.sin(phi) * Math.cos(theta),
+          y: r * Math.sin(phi) * Math.sin(theta),
+          z: r * Math.cos(phi),
+          node,
+        };
+      });
+    let basePoints = computeBasePoints(radius);
 
     let rotX = 0.25;
     let rotY = 0;
@@ -107,10 +114,19 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
     };
 
     projectFrame();
-    if (reducedMotion) return;
+    const onResize = () => {
+      radius = measureRadius();
+      basePoints = computeBasePoints(radius);
+      projectFrame();
+    };
+    window.addEventListener('resize', onResize);
 
-    const el = boxRef.current;
+    if (reducedMotion) {
+      return () => window.removeEventListener('resize', onResize);
+    }
+
     const onDown = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
@@ -147,6 +163,7 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
       el?.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
@@ -157,7 +174,7 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
     <div
       ref={boxRef}
       title="Drag to rotate 3D skill sphere · Click any skill"
-      className="relative flex h-[350px] w-full select-none items-center justify-center overflow-hidden rounded-2xl border-2 border-[var(--border-line)] bg-[var(--bg-surface)] shadow-[0_6px_28px_rgba(17,24,39,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] cursor-grab active:cursor-grabbing"
+      className="relative flex h-[300px] sm:h-[350px] w-full select-none items-center justify-center overflow-hidden rounded-2xl border-2 border-[var(--border-line)] bg-[var(--bg-surface)] shadow-[0_6px_28px_rgba(17,24,39,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] touch-pan-y cursor-grab active:cursor-grabbing"
     >
       <div
         aria-hidden="true"

@@ -99,9 +99,9 @@ export const Hero: React.FC<HeroProps> = ({
   });
 
   return (
-    <section id="hero" className="relative overflow-hidden pt-28 md:pt-32">
+    <section id="hero" className="relative overflow-hidden pt-20 sm:pt-28 md:pt-32">
       {/* Clean Uncluttered First Viewport */}
-      <div className="mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-7xl flex-col justify-center px-6 pb-12 md:px-10">
+      <div className="mx-auto flex w-full max-w-7xl flex-col justify-center px-5 pb-12 sm:px-6 lg:min-h-[calc(100vh-8rem)] md:px-10">
         {/* Subtle Top Metadata Line */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
@@ -139,7 +139,7 @@ export const Hero: React.FC<HeroProps> = ({
               />
             </motion.div>
 
-            <h1 className="font-display text-[clamp(2.65rem,5vw,4.65rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[var(--text-primary)]">
+            <h1 className="font-display text-[clamp(2.15rem,5vw,4.65rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
               <BlurText
                 text="Aryan Vishwakarma"
                 delay={0.08}

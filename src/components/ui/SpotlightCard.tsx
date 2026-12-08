@@ -27,6 +27,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   const rotateY = useSpring(ryRaw, { stiffness: 220, damping: 24 });
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

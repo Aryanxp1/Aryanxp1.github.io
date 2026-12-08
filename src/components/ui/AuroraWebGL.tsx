@@ -111,10 +111,11 @@ export const AuroraWebGL: React.FC<AuroraWebGLProps> = ({
     let rafId = 0;
 
     try {
+      const isSmallViewport = window.innerWidth < 768;
       renderer = new Renderer({
         alpha: true,
-        antialias: true,
-        dpr: Math.min(window.devicePixelRatio || 1, 1.75),
+        antialias: !isSmallViewport,
+        dpr: isSmallViewport ? 1 : Math.min(window.devicePixelRatio || 1, 1.75),
       });
     } catch {
       return;

@@ -38,7 +38,7 @@ export function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const scrollProgressRef = useRef<number>(0);
 
-  // Sync Tailwind 'dark' class and localStorage
+  // Sync Tailwind 'dark' class, mobile theme-color meta, and localStorage
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -48,6 +48,10 @@ export function App() {
       root.classList.remove('dark');
       root.style.colorScheme = 'light';
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#090b0e' : '#f1f1ec');
+    }
     window.localStorage.setItem('portfolio-theme', theme);
   }, [theme]);
 
@@ -55,15 +59,17 @@ export function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
-  // Sync Lenis smooth inertia scroll with GSAP ScrollTrigger
+  // Sync Lenis smooth inertia scroll on desktop; keep native 120Hz touch scroll on mobile
   useEffect(() => {
-    if (reducedMotion) {
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    if (reducedMotion || isCoarsePointer) {
       const onNativeScroll = () => {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.round((window.scrollY / docHeight) * 100) : 0;
         setScrollPercent(pct);
         scrollProgressRef.current = pct / 100;
       };
+      onNativeScroll();
       window.addEventListener('scroll', onNativeScroll, { passive: true });
       return () => window.removeEventListener('scroll', onNativeScroll);
     }

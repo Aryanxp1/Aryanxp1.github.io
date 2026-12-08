@@ -97,7 +97,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
             key={proj.id}
             withBorderBeam={!reducedMotion}
             tiltEnabled={!reducedMotion}
-            className="flex flex-col justify-between p-7 md:p-8 lg:w-[560px] lg:shrink-0 xl:w-[600px]"
+            className="flex flex-col justify-between p-5 sm:p-7 md:p-8 lg:w-[560px] lg:shrink-0 xl:w-[600px]"
           >
             <div className="flex h-full flex-col justify-between">
               <div>
@@ -111,7 +111,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                 </div>
 
                 {/* Schematic Container */}
-                <div className="mb-6 h-44 w-full overflow-hidden rounded-xl border-2 border-[var(--border-line)] bg-[#090B0E] p-2.5 transition-transform duration-500 group-hover:scale-[1.015]">
+                <div className="mb-5 h-36 sm:h-44 w-full overflow-hidden rounded-xl border-2 border-[var(--border-line)] bg-[#090B0E] p-2.5 transition-transform duration-500 group-hover:scale-[1.015]">
                   <SystemDiagram type={proj.diagramType} accent={proj.accent} />
                 </div>
 
