@@ -134,13 +134,13 @@ export const CapabilitiesMatrix: React.FC<CapabilitiesMatrixProps> = ({ reducedM
                   <button
                     key={pillar.id}
                     onClick={() => setActivePillar(pillar.id)}
-                    className={`rounded-2xl border p-4 text-left transition-all duration-200 ${
+                    className={`rounded-2xl border-2 p-4 text-left transition-all duration-200 ${
                       selected
-                        ? 'border-[#33C09E] bg-[var(--accent-wash)] text-[var(--text-primary)]'
+                        ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E]'
                         : 'border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#33C09E]'
                     }`}
                   >
-                    <div className="font-mono-tech text-xs font-bold tracking-[0.14em] text-[var(--accent-strong)]">
+                    <div className={`font-mono-tech text-xs font-bold tracking-[0.14em] ${selected ? 'text-[#090B0E]' : 'text-[var(--accent-strong)]'}`}>
                       {pillar.num}
                     </div>
                     <div className="mt-1 font-display text-base font-bold leading-snug">
@@ -169,7 +169,7 @@ export const CapabilitiesMatrix: React.FC<CapabilitiesMatrixProps> = ({ reducedM
                 {currentPillar.tools.map((tool) => (
                   <div
                     key={tool.name}
-                    className="group flex items-start justify-between rounded-xl border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 transition-colors hover:border-[#33C09E]"
+                    className="group flex items-start justify-between rounded-xl border-2 border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 transition-colors hover:border-[#33C09E]"
                   >
                     <div>
                       <div className="font-display text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-strong)]">
@@ -193,7 +193,7 @@ export const CapabilitiesMatrix: React.FC<CapabilitiesMatrixProps> = ({ reducedM
 
             {/* Keep dark terminal window for crisp code contrast in both Light & Dark modes */}
             <div id="interactive-shell">
-              <div className="overflow-hidden rounded-2xl border border-[var(--border-line)] bg-[#0B0E13] text-[#F9FAFB] shadow-lg">
+              <div className="overflow-hidden rounded-2xl border-2 border-[var(--border-line)] bg-[#0B0E13] text-[#F9FAFB] shadow-lg">
                 <div className="flex items-center justify-between border-b border-white/10 bg-[#11151C] px-5 py-3.5">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#33C09E]" />

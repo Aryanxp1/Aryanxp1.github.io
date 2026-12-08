@@ -49,9 +49,9 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({ reducedMotion })
                 <button
                   key={cat}
                   onClick={() => setFilter(cat)}
-                  className={`rounded-full border px-5 py-2.5 text-xs font-bold transition-all ${
+                  className={`rounded-full border-2 px-5 py-2.5 text-xs font-bold transition-all ${
                     active
-                      ? 'border-[#33C09E] bg-[#33C09E] text-[#090B0E]'
+                      ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E]'
                       : 'border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#33C09E]'
                   }`}
                 >
@@ -92,7 +92,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({ reducedMotion })
                         {item.highlights.map((h) => (
                           <span
                             key={h}
-                            className="rounded-lg border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1 font-mono-tech text-xs font-semibold text-[var(--text-primary)]"
+                            className="rounded-lg border-2 border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1 font-mono-tech text-xs font-semibold text-[var(--text-primary)]"
                           >
                             {h}
                           </span>

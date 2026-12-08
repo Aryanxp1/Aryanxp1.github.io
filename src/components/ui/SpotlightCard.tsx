@@ -61,7 +61,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
             }
           : undefined
       }
-      className={`group relative overflow-hidden rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-[0_6px_30px_rgba(17,24,39,0.05)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.42)] transition-all duration-300 hover:border-[#33C09E] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border-2 border-[var(--border-line)] bg-[var(--bg-surface)] shadow-[0_6px_28px_rgba(17,24,39,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-[#33C09E] ${className}`}
     >
       {/* BorderBeam Conic Sweep */}
       {withBorderBeam && (

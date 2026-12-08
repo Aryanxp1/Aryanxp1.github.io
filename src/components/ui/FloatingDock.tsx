@@ -57,10 +57,10 @@ const DockButton: React.FC<{
     <motion.div
       ref={ref}
       style={{ width, height: width }}
-      className={`relative flex items-center justify-center rounded-xl border transition-colors ${
+      className={`relative flex items-center justify-center rounded-xl border-2 transition-colors ${
         active
-          ? 'border-[#33C09E] bg-[var(--accent-wash)] text-[var(--accent-strong)]'
-          : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[#33C09E] hover:text-[var(--text-primary)]'
+          ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E]'
+          : 'border-[#090B0E]/20 bg-white text-[#111827] hover:border-[#090B0E] hover:bg-[#E3F5EE]'
       }`}
     >
       {item.icon}
@@ -124,7 +124,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
         aria-label="Floating dock navigation"
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="pointer-events-auto flex h-[58px] items-end gap-2 rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)]/90 px-3.5 pb-2.5 shadow-[0_14px_40px_rgba(17,24,39,0.12)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+        className="pointer-events-auto flex h-[58px] items-end gap-2 rounded-2xl border-2 border-[#090B0E] bg-[#F5F5F2] px-3.5 pb-2.5 shadow-[0_4px_0_#090B0E] backdrop-blur-2xl"
       >
         {items.map((item, idx) => (
           <React.Fragment key={item.id}>

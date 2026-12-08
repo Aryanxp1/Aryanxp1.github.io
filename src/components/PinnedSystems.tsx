@@ -78,7 +78,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
             </h2>
           </div>
 
-          <div className="hidden items-center gap-3 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] px-5 py-2.5 font-mono-tech text-sm font-bold shadow-sm lg:flex">
+          <div className="hidden items-center gap-3 rounded-full border-2 border-[var(--border-line)] bg-[var(--bg-surface)] px-5 py-2.5 font-mono-tech text-sm font-bold shadow-sm lg:flex">
             <span className="text-[var(--text-muted)]">UNIT</span>
             <span className="text-[var(--accent-strong)]">
               {String(activeIndex + 1).padStart(2, '0')} / {String(FLAGSHIP_SYSTEMS.length).padStart(2, '0')}
@@ -111,7 +111,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                 </div>
 
                 {/* Schematic Container */}
-                <div className="mb-6 h-44 w-full overflow-hidden rounded-xl border border-[var(--border-line)] bg-[#090B0E] p-2.5 transition-transform duration-500 group-hover:scale-[1.015]">
+                <div className="mb-6 h-44 w-full overflow-hidden rounded-xl border-2 border-[var(--border-line)] bg-[#090B0E] p-2.5 transition-transform duration-500 group-hover:scale-[1.015]">
                   <SystemDiagram type={proj.diagramType} accent={proj.accent} />
                 </div>
 
@@ -128,7 +128,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                   {proj.metrics.map((metric) => (
                     <span
                       key={metric}
-                      className="rounded-lg border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--text-primary)]"
+                      className="rounded-lg border-2 border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--text-primary)]"
                     >
                       {metric}
                     </span>
@@ -156,12 +156,12 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
                     )}
-                    <a
-                      href={proj.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-line)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[#33C09E]"
-                    >
+                      <a
+                        href={proj.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--border-line)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[#33C09E]"
+                      >
                       <span>Source</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
@@ -188,7 +188,7 @@ export const PinnedSystems: React.FC<PinnedSystemsProps> = ({ reducedMotion }) =
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full max-w-2xl rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] p-7 shadow-2xl md:p-8"
+              className="relative w-full max-w-2xl rounded-2xl border-2 border-[var(--border-line)] bg-[var(--bg-surface)] p-7 shadow-2xl md:p-8"
               onClick={(e) => e.stopPropagation()}
             >
               <button

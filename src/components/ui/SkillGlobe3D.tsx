@@ -157,7 +157,7 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
     <div
       ref={boxRef}
       title="Drag to rotate 3D skill sphere · Click any skill"
-      className="relative flex h-[350px] w-full select-none items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-[0_6px_30px_rgba(17,24,39,0.05)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.42)] cursor-grab active:cursor-grabbing"
+      className="relative flex h-[350px] w-full select-none items-center justify-center overflow-hidden rounded-2xl border-2 border-[var(--border-line)] bg-[var(--bg-surface)] shadow-[0_6px_28px_rgba(17,24,39,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] cursor-grab active:cursor-grabbing"
     >
       <div
         aria-hidden="true"
@@ -181,9 +181,9 @@ export const SkillGlobe3D: React.FC<SkillGlobe3DProps> = ({
                 opacity: pt.opacity,
                 zIndex: Math.round(pt.z + 200),
               }}
-              className={`absolute whitespace-nowrap rounded-full border px-3 py-1 font-display text-xs font-bold transition-colors ${
+              className={`absolute whitespace-nowrap rounded-full border-2 px-3 py-1 font-display text-xs font-bold transition-colors ${
                 highlighted
-                  ? 'border-[#33C09E] bg-[#33C09E] text-[#090B0E] shadow-[0_4px_18px_rgba(51,192,158,0.35)]'
+                  ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E] shadow-[0_4px_18px_rgba(51,192,158,0.35)]'
                   : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[#33C09E]'
               }`}
             >

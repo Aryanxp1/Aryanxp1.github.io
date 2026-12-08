@@ -17,15 +17,14 @@ import {
   Github,
   Linkedin,
   Code2,
+  CheckCircle2,
 } from 'lucide-react';
 import { MARQUEE_TOKENS, PROFILE } from '../data/portfolio';
 import { BlurText, DecryptedText } from './ui/MotionText';
 import { SpotlightCard } from './ui/SpotlightCard';
-import { HeroCore3D } from './ui/HeroCore3D';
 
 interface HeroProps {
   ready: boolean;
-  theme: 'light' | 'dark';
   reducedMotion: boolean;
   onNavigate: (id: string) => void;
   onOpenTerminal: () => void;
@@ -38,6 +37,7 @@ const ROLE_TABS = [
     headline: 'Autonomous Agent Reliability & Offline RAG',
     detail:
       'Built Illuminati (Bifrost × Tavily chaos arena, 12/12 suites) and EdgeMed (AES-256 SQLCipher + 384-d Qdrant Edge memory).',
+    highlights: ['365 verified commits', '12/12 chaos suites', '77/77 pytest edge tests'],
   },
   {
     id: 'econ',
@@ -45,6 +45,7 @@ const ROLE_TABS = [
     headline: 'Statistically Defensible Price Indices',
     detail:
       'Engineered VayuSutra-APIx (SIH 2026) implementing MoSPI CPI 2024 Jevons geometric means and modified Laspeyres weighting.',
+    highlights: ['SIH 2026 · SIH26056', 'MoSPI CPI 2024 spec', 'DGCA reconciliation'],
   },
   {
     id: 'sys',
@@ -52,6 +53,7 @@ const ROLE_TABS = [
     headline: 'Zero-Dependency Engines & Durability',
     detail:
       'Built ImpactTrace (single-file C++20 CMake/CTest analyzer), FORGE (WAL + fsync + CRC32), and Lockdown (31-table offline OS).',
+    highlights: ['C++20 · 0 runtime deps', 'WAL + CRC32 integrity', '31 SQLite tables'],
   },
   {
     id: 'chess',
@@ -59,12 +61,12 @@ const ROLE_TABS = [
     headline: 'Algorithmic Depth Under Pressure',
     detail:
       '2nd Place at Syntax Siege ’25 solo as “Aizen-x” vs 3-member teams · Ambassador, The Malaviyan Chess Society.',
+    highlights: ['2nd Place Syntax Siege', 'LeetCode @aizen_xp', 'Inter-School Champion'],
   },
 ];
 
 export const Hero: React.FC<HeroProps> = ({
   ready,
-  theme,
   reducedMotion,
   onNavigate,
   onOpenTerminal,
@@ -107,7 +109,7 @@ export const Hero: React.FC<HeroProps> = ({
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={ready ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.6 }}
-          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-line)] pb-4 text-sm font-semibold text-[var(--text-secondary)]"
+          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b-2 border-[var(--border-line)] pb-4 text-sm font-semibold text-[var(--text-secondary)]"
         >
           <div className="flex items-center gap-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#33C09E]" />
@@ -130,7 +132,7 @@ export const Hero: React.FC<HeroProps> = ({
               initial={reducedMotion ? false : { opacity: 0, y: 10 }}
               animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] shadow-sm"
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] shadow-sm"
             >
               <span className="h-2 w-2 rounded-full bg-[#33C09E]" />
               <DecryptedText
@@ -169,7 +171,7 @@ export const Hero: React.FC<HeroProps> = ({
             >
               <button
                 onClick={() => onNavigate('systems')}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--btn-bg)] px-7 py-4 text-sm font-bold text-[var(--btn-text)] transition-all duration-200 hover:bg-[#33C09E] hover:text-[#090B0E]"
+                className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#090B0E] bg-[#33C09E] px-7 py-4 text-sm font-bold text-[#090B0E] shadow-[0_4px_0_#090B0E] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#6FC3A8]"
               >
                 <span>Explore Selected Work</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -177,7 +179,7 @@ export const Hero: React.FC<HeroProps> = ({
 
               <button
                 onClick={onOpenTerminal}
-                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] px-6 py-4 text-sm font-bold text-[var(--text-primary)] shadow-sm transition-colors hover:border-[#33C09E]"
+                className="inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--border-line)] bg-[var(--bg-surface)] px-6 py-4 text-sm font-bold text-[var(--text-primary)] shadow-sm transition-colors hover:border-[#33C09E]"
               >
                 <Terminal className="h-4 w-4 text-[#33C09E]" />
                 <span>Interactive Shell</span>
@@ -195,7 +197,7 @@ export const Hero: React.FC<HeroProps> = ({
               </a>
             </motion.div>
 
-            {/* Uniform Key Telemetry Boxes */}
+            {/* Uniform Key Telemetry Boxes with Thick Outlines */}
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 18 }}
               animate={ready ? { opacity: 1, y: 0 } : undefined}
@@ -205,7 +207,7 @@ export const Hero: React.FC<HeroProps> = ({
               {PROFILE.telemetry.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 shadow-sm"
+                  className="rounded-2xl border-2 border-[var(--border-line)] bg-[var(--bg-surface)] p-4 shadow-sm transition-colors hover:border-[#33C09E]"
                 >
                   <div className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)]">
                     {item.value}
@@ -219,7 +221,7 @@ export const Hero: React.FC<HeroProps> = ({
             </motion.div>
           </div>
 
-          {/* Right 5 Cols: 3D Core + Executive Dossier */}
+          {/* Right 5 Cols: Clean Executive Dossier Card (No 3D Ball) */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 20 }}
             animate={ready ? { opacity: 1, scale: 1, y: 0 } : undefined}
@@ -228,66 +230,73 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <SpotlightCard
               withBorderBeam={!reducedMotion}
-              className="p-6 md:p-7"
+              tiltEnabled={!reducedMotion}
+              className="p-7 md:p-8"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-[var(--border-line)] pb-4">
+              <div className="flex items-center justify-between gap-4 border-b-2 border-[var(--border-line)] pb-5">
                 <div className="flex items-center gap-3.5">
                   <img
                     src={PROFILE.avatarUrl}
                     alt={PROFILE.name}
-                    className="h-14 w-14 rounded-2xl border border-[var(--border-line)] object-cover"
+                    className="h-16 w-16 rounded-2xl border-2 border-[var(--border-line)] object-cover"
                   />
                   <div>
-                    <div className="font-display text-lg font-bold text-[var(--text-primary)]">
+                    <div className="font-display text-xl font-bold text-[var(--text-primary)]">
                       {PROFILE.name}
                     </div>
-                    <div className="font-mono-tech text-xs font-medium text-[var(--text-muted)]">
+                    <div className="font-mono-tech text-xs font-semibold text-[var(--text-muted)]">
                       @{PROFILE.handle} · cp:{PROFILE.cpHandle}
                     </div>
                   </div>
                 </div>
-                <span className="rounded-full border border-[#33C09E]/40 bg-[var(--accent-wash)] px-3 py-1 font-mono-tech text-xs font-bold text-[var(--accent-strong)]">
-                  3D CORE
+                <span className="rounded-full border-2 border-[#33C09E] bg-[var(--accent-wash)] px-3 py-1 font-mono-tech text-xs font-bold text-[var(--accent-strong)]">
+                  B.Tech CSE
                 </span>
               </div>
 
-              <div className="my-4 overflow-hidden rounded-xl border border-[var(--border-line)] bg-[var(--bg-subtle)]">
-                <HeroCore3D theme={theme} reducedMotion={reducedMotion} />
-                <div className="flex items-center justify-between border-t border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2 font-mono-tech text-[11px] font-semibold text-[var(--text-muted)]">
-                  <span>INTERACTIVE THREE.JS CORE</span>
-                  <span className="text-[var(--accent-strong)]">DRAG TO ORBIT</span>
+              {/* Interactive Focus Switcher */}
+              <div className="mt-5">
+                <div className="mb-3 flex flex-wrap gap-2">
+                  {ROLE_TABS.map((tab) => {
+                    const active = tab.id === activeTab;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`rounded-xl border-2 px-3.5 py-1.5 text-xs font-bold transition-all ${
+                          active
+                            ? 'border-[#090B0E] bg-[#33C09E] text-[#090B0E]'
+                            : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[#33C09E] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="rounded-xl border-2 border-[var(--border-line)] bg-[var(--bg-subtle)] p-5">
+                  <div className="font-display text-lg font-bold text-[var(--text-primary)]">
+                    {currentTab.headline}
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {currentTab.detail}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {currentTab.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-tech text-xs font-semibold text-[var(--text-primary)]"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#33C09E]" />
+                        {h}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <div className="mb-3 flex flex-wrap gap-2">
-                {ROLE_TABS.map((tab) => {
-                  const active = tab.id === activeTab;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-                        active
-                          ? 'bg-[#33C09E] text-[#090B0E]'
-                          : 'border border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4">
-                <div className="font-display text-base font-bold text-[var(--text-primary)]">
-                  {currentTab.headline}
-                </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {currentTab.detail}
-                </p>
-              </div>
-
-              <div className="mt-4 space-y-2 border-b border-[var(--border-line)] pb-4 text-sm font-semibold text-[var(--text-secondary)]">
+              <div className="mt-5 space-y-2.5 border-b-2 border-[var(--border-line)] pb-5 text-sm font-semibold text-[var(--text-secondary)]">
                 <div className="flex items-center gap-2.5">
                   <Trophy className="h-4 w-4 shrink-0 text-[#33C09E]" />
                   <span>2nd Place · Syntax Siege ’25 (Solo “Aizen-x”)</span>
@@ -298,7 +307,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between text-sm font-bold">
+              <div className="mt-5 flex items-center justify-between text-sm font-bold">
                 <a
                   href={PROFILE.links.leetcode}
                   target="_blank"
@@ -333,7 +342,7 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Scroll-Velocity Kinetic Marquee */}
-      <div className="mt-14 overflow-hidden border-y border-[var(--border-line)] bg-[var(--bg-surface)] py-4">
+      <div className="mt-14 overflow-hidden border-y-2 border-[var(--border-line)] bg-[var(--bg-surface)] py-4">
         <motion.div
           ref={marqueeRef}
           style={reducedMotion ? undefined : { x: marqueeX }}

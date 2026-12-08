@@ -7,14 +7,15 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  /* Bifrost Light Palette */
+  /* Bifrost Light Palette with Crisp Thick Outlines */
   --bg-canvas: #f9f9f9;
   --bg-surface: #ffffff;
   --bg-subtle: #f1f4f3;
-  --border-line: #e2e6e5;
-  --border-strong: #cdd5d2;
+  --border-line: #111827;
+  --border-muted: #d1d5db;
+  --border-strong: #111827;
   --text-primary: #111827;
-  --text-secondary: #4b5563;
+  --text-secondary: #374151;
   --text-muted: #6b7280;
   --accent: #33c09e;
   --accent-strong: #047857;
@@ -25,20 +26,21 @@
 }
 
 .dark {
-  /* Bifrost Dark Palette */
+  /* Bifrost Dark Palette with Crisp Thick Outlines */
   --bg-canvas: #090b0e;
   --bg-surface: #111419;
   --bg-subtle: #171c23;
-  --border-line: #232a34;
-  --border-strong: #323c4a;
+  --border-line: #334155;
+  --border-muted: #26303d;
+  --border-strong: #475569;
   --text-primary: #f9fafb;
-  --text-secondary: #b4bcc8;
-  --text-muted: #8b95a5;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
   --accent: #33c09e;
   --accent-strong: #6fc3a8;
   --accent-soft: #599c86;
   --accent-wash: rgba(51, 192, 158, 0.14);
-  --btn-bg: #ffffff;
+  --btn-bg: #f5f5f2;
   --btn-text: #090b0e;
 }
 
@@ -77,7 +79,7 @@
 
 /* Subtle Architectural Dot Grid with Radial Vignette */
 .bg-dot-matrix {
-  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-image: radial-gradient(var(--border-muted) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
